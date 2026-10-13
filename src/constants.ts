@@ -13,19 +13,21 @@ import {
 } from 'lucide-react';
 
 export const PERSONAL_INFO = {
-  name: "V. Essessvi",
+  name: "Essessvi Vadlamudi",
   firstName: "Essessvi",
   role: "Aspiring Product Manager",
   targetRoles: "Aspiring Product Manager",
-  email: "vessessvi12005@gmail.com",
+  email: "vessessvi2005@gmail.com",
   phone: "9392964456",
-  location: "Chittoor",
+  location: "Chittoor, Andhra Pradesh, India",
   linkedin: "https://linkedin.com/in/essessvi-vadlamudi",
+  github: "https://github.com/vessessvi",
   resume: "/resume",
+  resumePdf: "/Essessvi_Vadlamudi_Resume.pdf",
   website: "https://essessvi.vercel.app",
   headline: "Building products around real user problems.",
-  profile: "Aspiring Product Manager with hands-on experience building AI-powered products and user-focused solutions. Skilled in end-to-end product ownership — from understanding user problems, conducting market and competitor research, mapping user journeys, defining product features, and delivering measurable outcomes. Strong interest in AI products, consumer experiences, and solving real-world problems through simple, practical products.",
-  bio: "Aspiring Product Manager with hands-on experience building AI-powered products and user-focused solutions. Skilled in end-to-end product ownership — from understanding user problems, conducting market and competitor research, mapping user journeys, defining product features, and delivering measurable outcomes. Strong interest in AI products, consumer experiences, and solving real-world problems through simple, practical products."
+  profile: "Aspiring Product Manager with hands-on experience building AI-powered WhatsApp workflows and three user-research-driven product projects. Skilled at identifying user problems, researching markets and competitors, mapping user journeys, and defining MVP features. Focused on using AI and automation to solve practical, real-world problems.",
+  bio: "Aspiring Product Manager with hands-on experience building AI-powered WhatsApp workflows and three user-research-driven product projects. Skilled at identifying user problems, researching markets and competitors, mapping user journeys, and defining MVP features. Focused on using AI and automation to solve practical, real-world problems."
 };
 
 export const CORE_CAPABILITIES = [
@@ -68,82 +70,79 @@ export const EDUCATION = [
 export const EXPERIENCE = [
   {
     company: "AgentRoomAI",
-    title: "Product & AI Workflow Intern",
-    role: "Internship (Remote | Part-time)",
-    period: "Dec 2025 – Apr 2026",
-    summary: "Identified customer challenges in the ordering process and designed automated conversational workflows to eliminate friction.",
+    title: "AI Workflow Engineer",
+    role: "AI Workflow Engineer",
+    location: "Chittoor, Andhra Pradesh",
+    period: "Dec '25 — Apr '26",
+    summary: "Identified customer friction across incomplete orders, unclear messages, confirmations, and support requests, and built AI-powered WhatsApp workflows using n8n, OpenAI, and WhatsApp Business API.",
     points: [
-      "Identified customer challenges in the ordering process, including incomplete orders, unclear messages, confirmations, and support requests.",
-      "Designed conversational flows to make customer ordering faster, simpler, and more reliable.",
-      "Integrated AI models to understand customer intent and generate relevant real-time responses.",
-      "Automated repetitive WhatsApp interactions to reduce manual effort and improve response handling — including order requests, menu/product queries, order-detail extraction, validation, confirmations, status updates, notifications, and support.",
-      "Tested conversational flows and refined prompts based on observed user interactions."
+      "Identified customer friction across incomplete orders, unclear messages, confirmations, and support requests, including key ordering edge cases.",
+      "Designed and built AI-powered WhatsApp workflows using n8n, OpenAI, and WhatsApp Business API to understand customer intent, automate repetitive interactions, and generate real-time responses.",
+      "Tested and iterated workflows based on observed user interactions, making the ordering process faster, simpler, and more reliable."
     ],
     productSkills: [
       "Conversational UX Design",
       "Intent Modeling",
       "Workflow Automation",
       "Edge-Case Analysis",
-      "AI Prompt Engineering"
+      "AI Prompt Engineering",
+      "WhatsApp Business API",
+      "n8n"
     ]
   },
   {
-    company: "SpareXChange",
+    company: "SparexChange",
     title: "Product Lead",
-    role: "Self-Initiated Product Project",
-    period: "Jan 2025 – Mar 2025",
+    role: "Product Project",
+    period: "Jan '25 — Mar '25",
     summary: "Spearheaded user research, feature prioritization, and prototype development for a dual-sided automotive spare-parts marketplace.",
     points: [
-      "Conducted user research and competitor analysis to identify customer needs and gaps in the automobile spare-parts market.",
-      "Mapped user journeys and identified friction points in the spare-parts buying experience (5 major friction points).",
-      "Defined and prioritized product features based on user needs and business requirements.",
-      "Built the MVP focused on spare-part discovery, inventory visibility, and transaction management.",
-      "Target users: vehicle/bike owners, mechanics, spare-parts buyers/sellers, local shops, and scrapyard sellers.",
-      "Implemented a QR-based payment flow with OTP verification for a smoother transaction experience."
+      "Conducted market research and competitor analysis to identify customer needs, market gaps, and friction points in the automobile spare-parts buying journey.",
+      "Mapped user journeys and prioritized product features based on user needs and business requirements, defining an MVP focused on spare-part discovery, inventory visibility, and transaction management.",
+      "Designed an OTP-based payment and verification flow to improve transaction reliability and create a smoother customer experience."
     ],
     productSkills: [
       "User Research",
       "Competitor Analysis",
       "User Journey Mapping",
       "MVP Scoping",
-      "QR/OTP Payment Flows"
+      "OTP Payment Flows"
+    ]
+  },
+  {
+    company: "Mango Farmer Token System",
+    title: "Product Prototype",
+    role: "Field Research & Queue Prototype",
+    period: "Mar '26 — May '26",
+    summary: "Conducted field-based user research and designed an app-based workflow for token management and process visibility for mango farmers.",
+    points: [
+      "Conducted field-based user research by observing farmers and factory staff and speaking directly with farmers to understand their day-to-day challenges with token and queue processes.",
+      "Mapped the existing workflow and identified friction and visibility gaps, translating field observations into product opportunities.",
+      "Designed a simple app-based workflow for token management and process visibility, focusing on an intuitive user experience for users with varying levels of technical familiarity."
+    ],
+    productSkills: [
+      "Field Research",
+      "Queue Workflow Mapping",
+      "Direct User Interviews",
+      "Accessible Design"
     ]
   },
   {
     company: "JobLence",
     title: "Product Manager (Independent Prototype)",
-    role: "Self-Initiated Product Management Case Study",
-    period: "Mar 2026 – May 2026",
+    role: "Job Discovery Prototype",
+    period: "May '26 — Jun '26",
     summary: "Identified candidate discovery friction and designed a job search experience focused on relevant opportunities.",
     points: [
-      "Identified job-search friction faced by students and early-career candidates when navigating large numbers of job listings.",
-      "Designed a job discovery experience focused on relevant opportunities and simplified search.",
-      "Defined core MVP features around job search, filtering, and relevance."
+      "Identified job-search friction among students and early-career candidates.",
+      "Analysed the job-discovery journey and designed a simplified experience.",
+      "Defined core MVP features around job search, filtering, and relevance to improve the overall discovery experience."
     ],
     productSkills: [
       "Discovery Friction Analysis",
       "Search & Filter UX",
       "MVP Feature Definition",
       "User Empathy"
-    ]
-  },
-  {
-    company: "Mango Farmer Token System",
-    title: "Product Prototype",
-    role: "Food & Industries Department — Mango Procurement Operations",
-    period: "2026 Harvest Season",
-    summary: "Designed an app-based workflow to simplify token management and improve queue visibility for mango farmers.",
-    points: [
-      "Identified the need for a more organized token and queue-management process between mango farmers and factory staff.",
-      "Designed an app-based workflow to simplify token management and improve process visibility for farmers.",
-      "Conducted 3-4 site visits and interviewed 10-12 farmers to understand their challenges and needs.",
-      "Focused on a simple user experience suitable for users with varying levels of technical familiarity."
-    ],
-    productSkills: [
-      "Field Inquiries",
-      "Queue Workflow Mapping",
-      "Direct User Interviews",
-      "Accessible Design"
     ]
   },
   {
@@ -236,28 +235,22 @@ export const PRODUCT_SKILLS = [
 
 export const CERTIFICATIONS = [
   {
-    title: "Product Management Professional Certificate (LinkedIn Learning)",
-    issuer: "LinkedIn Learning",
-    date: "May 27, 2026",
-    note: "Structured Product Management certification covering end-to-end PM skills."
-  },
-  {
     title: "IBM Data Fundamentals",
-    issuer: "IBM SkillsBuild",
-    date: "Dec 2025",
+    issuer: "IBM",
+    date: "Dec '25",
     note: "Data literacy and core analysis concepts."
   },
   {
-    title: "Acquiring Data – AI Fundamentals",
-    issuer: "IBM / AI Education",
-    date: "Nov 2024",
+    title: "Acquiring Data AI Fundamentals",
+    issuer: "Nasscom",
+    date: "Nov '24",
     note: "Data ingestion, preparation, and AI fundamentals."
   },
   {
-    title: "Google Cloud Computing Foundations",
-    issuer: "Google Cloud",
-    date: "Dec 2023",
-    note: "Cloud computing infrastructure principles."
+    title: "Aha! Product Management Professional Certificate",
+    issuer: "LinkedIn",
+    date: "May '26",
+    note: "Structured Product Management certification covering end-to-end PM skills."
   }
 ];
 

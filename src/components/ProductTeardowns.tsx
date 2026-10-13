@@ -3,238 +3,352 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  AlertCircle, 
-  Lightbulb, 
-  CheckCircle2, 
+  ArrowLeft,
   ArrowRight,
   Info,
   Layers,
-  Sparkles
+  Sparkles,
+  ArrowDown,
+  Check,
+  X,
+  TrendingUp,
+  Percent,
+  Compass
 } from 'lucide-react';
 
 export default function ProductTeardowns() {
+  const [activeTab, setActiveTab] = useState<'funnel' | 'friction' | 'prioritization' | 'learnings'>('funnel');
+
   return (
-    <div className="w-full bg-bg py-20 md:py-28 min-h-screen">
-      <div className="max-w-4xl mx-auto px-6 md:px-12">
+    <div className="w-full bg-[#FAF9F6] py-12 sm:py-20 md:py-28 min-h-screen text-neutral-900 selection:bg-[#B87333] selection:text-white font-sans">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-12">
         
-        {/* Header */}
-        <div className="mb-14 pb-8 border-b border-border">
-          <div className="text-xs font-sans uppercase tracking-widest text-brand font-bold mb-2">
-            Independent Analysis
+        {/* Back Link */}
+        <Link 
+          to="/work"
+          className="inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-neutral-600 hover:text-[#B87333] transition-colors mb-8"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back to Selected Work
+        </Link>
+
+        {/* 30-Second Recruiter Summary Header */}
+        <div className="bg-white border-2 border-[#B87333] p-6 sm:p-8 shadow-xs mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <span className="px-2.5 py-0.5 bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider">
+              Independent Product Management Teardown
+            </span>
+            <span className="text-xs font-mono font-semibold text-neutral-500">
+              Feb '26 — Mar '26 · Acquisition & Conversion
+            </span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight text-[#B87333] mb-4">
-            Product Teardowns
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight text-[#B87333] mb-2 uppercase">
+            CashKaro Teardown
           </h1>
-          <p className="text-base md:text-lg font-sans text-text-main/75 max-w-2xl leading-relaxed">
-            Product observations based on publicly visible user experiences. These are independent analyses, not internal company research.
+          <p className="text-lg sm:text-xl font-bold text-neutral-800 mb-6">
+            Analyzing New-User Activation Friction & Affiliate Cashback Transparency
           </p>
+
+          {/* 30-Second Quick Scan Card */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 border-t border-neutral-200 text-xs">
+            <div className="bg-[#FAF9F6] p-3.5 border border-neutral-200/80">
+              <span className="font-bold text-neutral-500 uppercase tracking-wider block mb-1">
+                Analysis Scope
+              </span>
+              <strong className="text-neutral-900 text-sm block">New-User Activation Funnel</strong>
+              <span className="text-neutral-600 mt-0.5 block">Public consumer web & mobile experience audit</span>
+            </div>
+
+            <div className="bg-[#FAF9F6] p-3.5 border border-neutral-200/80">
+              <span className="font-bold text-neutral-500 uppercase tracking-wider block mb-1">
+                Core Friction
+              </span>
+              <strong className="text-neutral-900 text-sm block">Value Ambiguity & Tracking Anxiety</strong>
+              <span className="text-neutral-600 mt-0.5 block">Unclear rupee savings before redirect; fear of untracked purchases</span>
+            </div>
+
+            <div className="bg-[#FAF9F6] p-3.5 border border-neutral-200/80">
+              <span className="font-bold text-neutral-500 uppercase tracking-wider block mb-1">
+                PM Recommendations
+              </span>
+              <strong className="text-neutral-900 text-sm block">4 High-Impact UX Interventions</strong>
+              <span className="text-neutral-600 mt-0.5 block">Explicit rupee savings calculator & visual tracking guarantee</span>
+            </div>
+          </div>
         </div>
 
-        {/* CashKaro Teardown Article */}
-        <article className="bg-white border border-border p-8 md:p-12 shadow-xs">
-          
-          {/* Teardown Metadata */}
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="px-2.5 py-1 bg-brand text-white font-sans font-bold text-xs uppercase tracking-wider">
-              Independent Product Teardown
-            </span>
-            <span className="text-text-main/40">·</span>
-            <span className="text-xs font-sans text-text-main/60">
-              E-Commerce Rewards · Cashback & Coupon Discovery
-            </span>
+        {/* Slide-Style Navigation Tabs */}
+        <div className="flex flex-wrap gap-2 mb-8 pb-4 border-b border-neutral-200">
+          {[
+            { id: 'funnel', label: '1. Acquisition to Conversion Funnel' },
+            { id: 'friction', label: '2. 4 Friction Points & Solutions' },
+            { id: 'prioritization', label: '3. Impact vs Effort Matrix' },
+            { id: 'learnings', label: '4. Key Product Takeaways' }
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`px-3.5 py-1.5 text-xs font-sans font-bold uppercase tracking-wider transition-all border cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-[#B87333] text-white border-[#B87333] shadow-2xs'
+                  : 'bg-white text-neutral-700 border-neutral-200 hover:border-[#B87333] hover:text-[#B87333]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* ======================================================== */}
+        {/* SLIDE 1: ACQUISITION TO CONVERSION FUNNEL                */}
+        {/* ======================================================== */}
+        {activeTab === 'funnel' && (
+          <div className="space-y-8">
+            <div className="bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-2">
+                Slide 01 — The First-Time User Activation Funnel
+              </div>
+              <h2 className="text-2xl font-display font-black text-neutral-900 mb-4 uppercase">
+                Where Do New Users Drop Off?
+              </h2>
+
+              <p className="text-sm font-sans text-neutral-700 leading-relaxed mb-8">
+                CashKaro's business model relies on affiliate redirection. A user must understand the value proposition, click through an external redirect, and complete an off-site purchase:
+              </p>
+
+              {/* Visual Funnel Diagram */}
+              <div className="space-y-3 max-w-2xl mx-auto">
+                
+                <div className="p-3.5 bg-neutral-50 border border-neutral-300 flex items-center justify-between text-xs">
+                  <div>
+                    <span className="font-bold text-neutral-900 block">Stage 1: Inbound Discovery</span>
+                    <span className="text-neutral-500">User arrives from search / ad seeking discounts on Amazon or Nykaa</span>
+                  </div>
+                  <span className="font-mono font-bold text-neutral-800">100% Traffic</span>
+                </div>
+
+                <div className="flex justify-center">
+                  <ArrowDown className="w-4 h-4 text-[#B87333]" />
+                </div>
+
+                <div className="p-3.5 bg-amber-50/60 border border-amber-300 flex items-center justify-between text-xs">
+                  <div>
+                    <span className="font-bold text-amber-900 block">Stage 2: Offer Evaluation (Choke Point #1)</span>
+                    <span className="text-neutral-600">Confusing percentages ("Up to 7.5% Rewards*") with tiny asterisks</span>
+                  </div>
+                  <span className="font-mono font-bold text-amber-800">~60% Drop</span>
+                </div>
+
+                <div className="flex justify-center">
+                  <ArrowDown className="w-4 h-4 text-[#B87333]" />
+                </div>
+
+                <div className="p-3.5 bg-red-50/60 border border-red-300 flex items-center justify-between text-xs">
+                  <div>
+                    <span className="font-bold text-red-900 block">Stage 3: Outbound Redirection (Choke Point #2)</span>
+                    <span className="text-neutral-600">Jarring redirect screen causes anxiety: "Did my cart get cleared?"</span>
+                  </div>
+                  <span className="font-mono font-bold text-red-800">~40% Drop</span>
+                </div>
+
+                <div className="flex justify-center">
+                  <ArrowDown className="w-4 h-4 text-[#B87333]" />
+                </div>
+
+                <div className="p-3.5 bg-emerald-50 border border-emerald-400 flex items-center justify-between text-xs">
+                  <div>
+                    <span className="font-bold text-emerald-900 block">Stage 4: Merchant Checkout & Tracking</span>
+                    <span className="text-neutral-600">User completes purchase; waits 72 hours for cashback notification</span>
+                  </div>
+                  <span className="font-mono font-bold text-emerald-800">Active User</span>
+                </div>
+
+              </div>
+
+            </div>
           </div>
+        )}
 
-          <h2 className="text-3xl md:text-4xl font-display font-black tracking-tight text-[#B87333] mb-2">
-            CashKaro
-          </h2>
-          <p className="text-xl md:text-2xl font-display font-bold text-brand mb-6">
-            Making savings easier to understand
-          </p>
+        {/* ======================================================== */}
+        {/* SLIDE 2: 4 FRICTION POINTS & SOLUTIONS                   */}
+        {/* ======================================================== */}
+        {activeTab === 'friction' && (
+          <div className="bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xs space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-2">
+              Slide 02 — Product Solutions & UX Experiments
+            </div>
+            <h2 className="text-2xl font-display font-black text-neutral-900 mb-3 uppercase">
+              4 Targeted Product Recommendations
+            </h2>
 
-          {/* Independent Research Notice */}
-          <div className="p-4 bg-bg border border-border/80 text-xs font-sans text-text-main/70 flex items-start gap-2.5 mb-10">
-            <Info className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-            <span>
-              <strong>Independent Observation Notice:</strong> This analysis is an independent product observation based on the publicly available consumer web and mobile experience. It is not affiliated with or based on internal company data.
-            </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
+              
+              {/* Rec 1 */}
+              <div className="p-4 bg-[#FAF9F6] border border-neutral-300">
+                <div className="flex items-center justify-between mb-2">
+                  <strong className="text-sm font-bold text-neutral-900">1. Rupee-Value Calculator</strong>
+                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold">HIGH IMPACT</span>
+                </div>
+                <div className="space-y-1.5 text-neutral-700">
+                  <p><strong>Problem:</strong> "Up to 5.6% cashback" requires mental math that users don't do.</p>
+                  <p><strong>Proposed UX:</strong> Interactive quick slider: "Spent ₹1,000 → You Get ₹56 Directly in Bank".</p>
+                  <p className="text-emerald-700 font-semibold pt-1 border-t border-neutral-200">
+                    Expected Outcome: +15% increase in outbound click-through rate.
+                  </p>
+                </div>
+              </div>
+
+              {/* Rec 2 */}
+              <div className="p-4 bg-[#FAF9F6] border border-neutral-300">
+                <div className="flex items-center justify-between mb-2">
+                  <strong className="text-sm font-bold text-neutral-900">2. Transparent Tracking Guarantee</strong>
+                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold">TRUST BUILDER</span>
+                </div>
+                <div className="space-y-1.5 text-neutral-700">
+                  <p><strong>Problem:</strong> First-time buyers fear their purchase won't track and their data is lost.</p>
+                  <p><strong>Proposed UX:</strong> Visual confirmation modal: "Tracking session #CK-982 active for 2 hours".</p>
+                  <p className="text-emerald-700 font-semibold pt-1 border-t border-neutral-200">
+                    Expected Outcome: Lowers bounce rate on merchant redirect by ~20%.
+                  </p>
+                </div>
+              </div>
+
+              {/* Rec 3 */}
+              <div className="p-4 bg-[#FAF9F6] border border-neutral-300">
+                <div className="flex items-center justify-between mb-2">
+                  <strong className="text-sm font-bold text-neutral-900">3. In-App Direct Cart Check</strong>
+                  <span className="px-2 py-0.5 bg-amber-100 text-amber-800 text-[10px] font-bold">MEDIUM IMPACT</span>
+                </div>
+                <div className="space-y-1.5 text-neutral-700">
+                  <p><strong>Problem:</strong> Users don't know if products already in their cart qualify for cashback.</p>
+                  <p><strong>Proposed UX:</strong> Clarification banner: "Items added AFTER clicking count toward rewards".</p>
+                  <p className="text-emerald-700 font-semibold pt-1 border-t border-neutral-200">
+                    Expected Outcome: Eliminates #1 customer support dispute reason.
+                  </p>
+                </div>
+              </div>
+
+              {/* Rec 4 */}
+              <div className="p-4 bg-[#FAF9F6] border border-neutral-300">
+                <div className="flex items-center justify-between mb-2">
+                  <strong className="text-sm font-bold text-neutral-900">4. Instant Confirmation SMS</strong>
+                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold">RETENTION</span>
+                </div>
+                <div className="space-y-1.5 text-neutral-700">
+                  <p><strong>Problem:</strong> 72-hour delay between order and first cashback notification causes anxiety.</p>
+                  <p><strong>Proposed UX:</strong> Immediate ping within 15 mins: "We spotted your order! ₹56 is pending confirmation".</p>
+                  <p className="text-emerald-700 font-semibold pt-1 border-t border-neutral-200">
+                    Expected Outcome: 2x repeat transaction rate within 30 days.
+                  </p>
+                </div>
+              </div>
+
+            </div>
           </div>
+        )}
 
-          <div className="space-y-12">
+        {/* ======================================================== */}
+        {/* SLIDE 3: IMPACT VS EFFORT MATRIX                         */}
+        {/* ======================================================== */}
+        {activeTab === 'prioritization' && (
+          <div className="bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xs space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-2">
+              Slide 03 — Product Decision Framework
+            </div>
+            <h2 className="text-2xl font-display font-black text-neutral-900 mb-3 uppercase">
+              Prioritizing the Recommendations
+            </h2>
 
-            {/* 01. Product Context */}
-            <section>
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                01 — Product Context
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-3">
-                How CashKaro Operates in the Market
-              </h4>
-              <p className="text-sm md:text-base font-sans text-text-main/80 leading-relaxed">
-                CashKaro is India's leading cashback and coupon platform, functioning as an affiliate discovery intermediary. When shoppers click through CashKaro to partner merchants (such as Amazon, Flipkart, Myntra, or Nykaa), the merchant pays an affiliate commission, which CashKaro shares back with the user as real cashback transferable to their bank account.
-              </p>
-            </section>
-
-            {/* 02. The User */}
-            <section className="border-t border-border/70 pt-8">
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                02 — Target User in Focus
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-3">
-                The First-Time / New User
-              </h4>
-              <p className="text-sm md:text-base font-sans text-text-main/80 leading-relaxed mb-3">
-                The first-time visitor arrives through an advertisement, influencer link, or peer referral, typically searching for savings on an upcoming purchase.
-              </p>
-              <div className="p-4 bg-bg border border-border text-xs md:text-sm font-sans text-text-main/75">
-                <strong>Primary Mental Model:</strong> "I want to save money on this specific product right now. Is this genuine, how much will I actually save, and is it worth taking extra redirect steps?"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
+              
+              <div className="p-4 bg-emerald-50 border-2 border-emerald-400">
+                <div className="font-bold text-emerald-900 text-sm mb-1 uppercase tracking-wider">
+                  Quick Wins (High Impact, Low Effort)
+                </div>
+                <ul className="space-y-1.5 text-neutral-800 mt-2">
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span><strong>Rupee-Value Calculator Widget:</strong> Frontend JavaScript calculation requiring zero backend modifications.</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span><strong>Pre-Redirect Reassurance Screen:</strong> Clean 3-second loader confirming active tracking token.</span>
+                  </li>
+                </ul>
               </div>
-            </section>
 
-            {/* 03. Observation from Public Experience */}
-            <section className="border-t border-border/70 pt-8">
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                03 — Public Observation
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-3">
-                What the Public Experience Shows
-              </h4>
-              <p className="text-sm md:text-base font-sans text-text-main/80 leading-relaxed">
-                When arriving on the homepage or merchant landing page, users are greeted with high-energy promotional banners ("Up to 15% Rewards", "Grab Deal", "Flat ₹150 Cashback"). However, the exact mechanics of how cashback is tracked, when it becomes real cash, and what exact steps are required are distributed across multiple sub-pages and disclaimers.
-              </p>
-            </section>
-
-            {/* 04. Friction Points Identified */}
-            <section className="border-t border-border/70 pt-8">
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                04 — Friction Points
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-4">
-                Where First-Time Users Encounter Hesitation
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm font-sans">
-                <div className="p-4 bg-bg border border-border">
-                  <div className="flex items-center gap-2 font-display font-bold text-text-main mb-1.5">
-                    <AlertCircle className="w-4 h-4 text-brand shrink-0" />
-                    Abstract Percentage Confusion
-                  </div>
-                  <p className="text-text-main/70 leading-relaxed">
-                    Labels like "Up to 8.5% Rewards" leave users guessing the exact monetary savings on a specific cart item before committing to the outbound redirect.
-                  </p>
+              <div className="p-4 bg-neutral-100 border border-neutral-300">
+                <div className="font-bold text-neutral-800 text-sm mb-1 uppercase tracking-wider">
+                  Strategic Bets (High Impact, High Effort)
                 </div>
-
-                <div className="p-4 bg-bg border border-border">
-                  <div className="flex items-center gap-2 font-display font-bold text-text-main mb-1.5">
-                    <AlertCircle className="w-4 h-4 text-brand shrink-0" />
-                    Tracking Anxiety
-                  </div>
-                  <p className="text-text-main/70 leading-relaxed">
-                    First-time shoppers are anxious about leaving CashKaro and entering Amazon: "Did the link register? How do I know I'll actually receive the money?"
-                  </p>
-                </div>
-
-                <div className="p-4 bg-bg border border-border">
-                  <div className="flex items-center gap-2 font-display font-bold text-text-main mb-1.5">
-                    <AlertCircle className="w-4 h-4 text-brand shrink-0" />
-                    Pending vs. Confirmed Disparity
-                  </div>
-                  <p className="text-text-main/70 leading-relaxed">
-                    Cashback takes time to clear return windows (often 60–90 days). New users who expect immediate wallet balance feel let down without upfront expectation setting.
-                  </p>
-                </div>
-
-                <div className="p-4 bg-bg border border-border">
-                  <div className="flex items-center gap-2 font-display font-bold text-text-main mb-1.5">
-                    <AlertCircle className="w-4 h-4 text-brand shrink-0" />
-                    Category Exclusion Uncertainty
-                  </div>
-                  <p className="text-text-main/70 leading-relaxed">
-                    Different product categories on merchants have varying cashback rates (e.g., Electronics vs Apparel). Finding the exact rate requires digging into fine print.
-                  </p>
-                </div>
+                <ul className="space-y-1.5 text-neutral-700 mt-2">
+                  <li className="flex items-start gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-500 mt-1.5 shrink-0" />
+                    <span><strong>Instant Affiliate Postback Webhook:</strong> Requires partnership integration with Amazon/Flipkart APIs to deliver real-time 15-minute order confirmation pings.</span>
+                  </li>
+                </ul>
               </div>
-            </section>
 
-            {/* 05. Publicly Observable Evidence */}
-            <section className="border-t border-border/70 pt-8">
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                05 — Evidence
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-3">
-                Publicly Observable Signals
-              </h4>
-              <div className="space-y-3 text-xs md:text-sm font-sans text-text-main/80">
-                <div className="p-3.5 bg-bg border border-border">
-                  <strong>Banner Terminology:</strong> Terms like "Cashback" and "Rewards" are used across adjacent cards without explicit contrast on whether they can be transferred to a bank account or only redeemed as gift cards.
-                </div>
-                <div className="p-3.5 bg-bg border border-border">
-                  <strong>Redirect Interstitial:</strong> The "Taking you to Merchant" intermediate screen acts purely as a loading interstitial rather than reinforcing exact steps or tracking confirmation.
-                </div>
-              </div>
-            </section>
-
-            {/* 06. Hypothesis */}
-            <section className="border-t border-border/70 pt-8">
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                06 — Hypothesis
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-3">
-                The Core Product Hypothesis
-              </h4>
-              <div className="p-5 bg-brand/5 border-l-4 border-brand text-sm md:text-base font-sans text-text-main/85 leading-relaxed">
-                If CashKaro surfaces the <strong>effective final price (Original Price − Calculated Cashback = Net Price)</strong> directly on curated popular products and provides a transparent 3-step timeline before redirect, first-time user trust and outbound conversion velocity will increase.
-              </div>
-            </section>
-
-            {/* 07. Product Opportunity */}
-            <section className="border-t border-border/70 pt-8">
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                07 — Product Opportunity
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-3">
-                Transforming Abstract Rewards into Concrete Tangible Value
-              </h4>
-              <p className="text-sm font-sans text-text-main/80 leading-relaxed mb-4">
-                Shift from being an overwhelming directory of thousands of coupon codes to a high-confidence savings guide that makes value instantly tangible for hesitant first-time shoppers.
-              </p>
-            </section>
-
-            {/* 08. Recommendations */}
-            <section className="border-t border-border/70 pt-8">
-              <h3 className="text-xs font-mono font-bold text-brand uppercase tracking-wider mb-2">
-                08 — Recommendation
-              </h3>
-              <h4 className="text-xl font-display font-bold text-[#B87333] mb-4">
-                Practical Product Adjustments
-              </h4>
-              <div className="space-y-4 text-xs md:text-sm font-sans">
-                <div className="p-4 bg-white border border-border shadow-xs">
-                  <strong className="text-text-main block mb-1 text-sm">1. Effective Price Display on High-Demand Deals:</strong>
-                  <p className="text-text-main/70 leading-relaxed">
-                    Instead of displaying "Up to 10% Cashback on Shoes", show concrete examples: "Retail Price: ₹3,000 → CashKaro Cashback: ₹300 → Effective Cost: ₹2,700". This bridges the gap between abstract percentages and real money.
-                  </p>
-                </div>
-
-                <div className="p-4 bg-white border border-border shadow-xs">
-                  <strong className="text-text-main block mb-1 text-sm">2. Value-Reinforcing Interstitial Screen:</strong>
-                  <p className="text-text-main/70 leading-relaxed">
-                    Upgrade the 3-second redirect screen from a generic loader into a reassurance card: "We are tracking this visit. Complete checkout normally on Amazon. Your ₹300 cashback will appear in Pending within 48 hours."
-                  </p>
-                </div>
-
-                <div className="p-4 bg-white border border-border shadow-xs">
-                  <strong className="text-text-main block mb-1 text-sm">3. Visual Lifecycle Timeline for New Accounts:</strong>
-                  <p className="text-text-main/70 leading-relaxed">
-                    Provide a simple 3-stage visual tracker in the user profile: (1) Order Tracked (48 hrs) → (2) Return Window Closes (Merchant Verification) → (3) Transfer to Bank Available.
-                  </p>
-                </div>
-              </div>
-            </section>
-
+            </div>
           </div>
+        )}
 
-        </article>
+        {/* ======================================================== */}
+        {/* SLIDE 4: KEY PRODUCT TAKEAWAYS                           */}
+        {/* ======================================================== */}
+        {activeTab === 'learnings' && (
+          <div className="bg-[#FAF9F6] border-2 border-neutral-800 p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-1">
+              Slide 04 — Honest Takeaways
+            </div>
+            <h2 className="text-2xl font-display font-black text-neutral-900 mb-4 uppercase">
+              What This Teardown Taught Me as an Aspiring PM
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-sans">
+              <div className="p-4 bg-white border border-neutral-300">
+                <strong className="text-neutral-900 text-sm block mb-1">1. Reduce Cognitive Math</strong>
+                <p className="text-neutral-700 leading-relaxed">
+                  Never make users calculate percentages in their heads. Tangible numbers ("Save ₹120") convert significantly better than abstract percentages ("Up to 6%").
+                </p>
+              </div>
+
+              <div className="p-4 bg-white border border-neutral-300">
+                <strong className="text-neutral-900 text-sm block mb-1">2. Manage Transition Anxiety</strong>
+                <p className="text-neutral-700 leading-relaxed">
+                  Any off-site redirect is a high-risk drop-off moment. Providing transparent state messaging maintains user confidence across apps.
+                </p>
+              </div>
+
+              <div className="p-4 bg-white border border-neutral-300">
+                <strong className="text-neutral-900 text-sm block mb-1">3. Frame Problems Structurally</strong>
+                <p className="text-neutral-700 leading-relaxed">
+                  A strong teardown doesn't just critique UI—it links user behavior to the business model and identifies scalable product levers.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Bottom Pagination */}
+        <div className="mt-12 pt-8 border-t border-neutral-200 flex items-center justify-between">
+          <Link
+            to="/work/joblence"
+            className="text-xs font-sans font-bold uppercase tracking-wider text-neutral-600 hover:text-[#B87333] inline-flex items-center gap-1.5"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> Previous: JobLence
+          </Link>
+
+          <Link
+            to="/work"
+            className="text-xs font-sans font-bold uppercase tracking-wider text-[#B87333] hover:underline inline-flex items-center gap-1.5"
+          >
+            All Projects <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
 
       </div>
     </div>

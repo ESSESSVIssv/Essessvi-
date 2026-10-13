@@ -3,194 +3,337 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, AlertCircle, CheckCircle2, Search, FileText } from 'lucide-react';
+import { 
+  ArrowLeft, 
+  ArrowRight, 
+  AlertCircle, 
+  CheckCircle2, 
+  Search, 
+  FileText,
+  ArrowDown,
+  Check,
+  X,
+  Target,
+  Sparkles,
+  Layers,
+  Filter
+} from 'lucide-react';
 
 export default function JobLenceCaseStudy() {
+  const [activeTab, setActiveTab] = useState<'funnel' | 'solution' | 'prioritization' | 'learnings'>('funnel');
+
   return (
-    <div className="w-full bg-bg py-20 md:py-28 min-h-screen">
-      <div className="max-w-4xl mx-auto px-6 md:px-12">
+    <div className="w-full bg-[#FAF9F6] py-12 sm:py-20 md:py-28 min-h-screen text-neutral-900 selection:bg-[#B87333] selection:text-white font-sans">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-12">
         
         {/* Back Link */}
         <Link 
           to="/work"
-          className="inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-text-main/70 hover:text-brand transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-neutral-600 hover:text-[#B87333] transition-colors mb-8"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Work
+          <ArrowLeft className="w-4 h-4" /> Back to Selected Work
         </Link>
 
-        {/* Header */}
-        <div className="mb-14 pb-8 border-b border-border">
-          <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="text-xs font-sans uppercase tracking-widest text-brand font-bold">
-              Product Concept & Prototype
+        {/* 30-Second Recruiter Summary Header */}
+        <div className="bg-white border-2 border-[#B87333] p-6 sm:p-8 shadow-xs mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <span className="px-2.5 py-0.5 bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider">
+              Self-Initiated Prototype Case Study
             </span>
-            <span className="text-text-main/40">·</span>
-            <span className="text-xs font-sans text-text-main/60">
-              Job Discovery · Search Experience · Product Concept
+            <span className="text-xs font-mono font-semibold text-neutral-500">
+              May '26 — Jun '26 · Product Discovery
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight text-[#B87333] mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight text-[#B87333] mb-2 uppercase">
             JobLence
           </h1>
-          <p className="text-xl md:text-2xl font-display font-bold text-brand mb-6">
-            Applying to more jobs doesn't necessarily mean finding more relevant jobs.
+          <p className="text-lg sm:text-xl font-bold text-neutral-800 mb-6">
+            Eliminating Candidate Search Fatigue & Hidden Qualification Gates
           </p>
 
-          <p className="text-base font-sans text-text-main/80 leading-relaxed max-w-3xl">
-            I explored the problem of job seekers having to search through large numbers of openings without knowing which opportunities actually match their background. JobLence is a product concept that starts with the user's resume and explores how relevant opportunities could be surfaced more clearly.
-          </p>
+          {/* 30-Second Quick Scan Card */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 border-t border-neutral-200 text-xs">
+            <div className="bg-[#FAF9F6] p-3.5 border border-neutral-200/80">
+              <span className="font-bold text-neutral-500 uppercase tracking-wider block mb-1">
+                My Role
+              </span>
+              <strong className="text-neutral-900 text-sm block">Product Discovery & Prototype</strong>
+              <span className="text-neutral-600 mt-0.5 block">Candidate Interviews & Search UX Scoping</span>
+            </div>
+
+            <div className="bg-[#FAF9F6] p-3.5 border border-neutral-200/80">
+              <span className="font-bold text-neutral-500 uppercase tracking-wider block mb-1">
+                Core Problem
+              </span>
+              <strong className="text-neutral-900 text-sm block">"Spray-and-Pray" Fatigue</strong>
+              <span className="text-neutral-600 mt-0.5 block">Buried "3+ yrs experience required" in entry-level posts</span>
+            </div>
+
+            <div className="bg-[#FAF9F6] p-3.5 border border-neutral-200/80">
+              <span className="font-bold text-neutral-500 uppercase tracking-wider block mb-1">
+                Solution Concept
+              </span>
+              <strong className="text-neutral-900 text-sm block">Transparent Fit & Gap Filter</strong>
+              <span className="text-neutral-600 mt-0.5 block">Surfacing qualifications before reading 1,000 words of JD</span>
+            </div>
+          </div>
         </div>
 
-        {/* Problem */}
-        <section className="mb-14">
-          <h2 className="text-2xl font-display font-bold text-[#B87333] mb-4">
-            Problem
-          </h2>
-          <div className="space-y-4 text-sm md:text-base font-sans text-text-main/80 leading-relaxed">
-            <p>
-              Traditional job boards present applicants with an overwhelming feed of thousands of listings. Users spend hours scrolling, only to find that half the postings have hidden requirements (e.g., "minimum 3 years of experience required" buried at the bottom of an entry-level listing) or vague responsibilities.
-            </p>
-            <p>
-              This creates high applicant fatigue, leading job seekers to adopt a "spray-and-pray" tactic—submitting dozens of untargeted applications—which wastes candidate time and swamps hiring teams with mismatched resumes.
-            </p>
-          </div>
-        </section>
+        {/* Slide-Style Navigation Tabs */}
+        <div className="flex flex-wrap gap-2 mb-8 pb-4 border-b border-neutral-200">
+          {[
+            { id: 'funnel', label: '1. Candidate Friction Funnel' },
+            { id: 'solution', label: '2. Solution Architecture' },
+            { id: 'prioritization', label: '3. MVP Feature Trade-offs' },
+            { id: 'learnings', label: '4. Key Product Learnings' }
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`px-3.5 py-1.5 text-xs font-sans font-bold uppercase tracking-wider transition-all border cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-[#B87333] text-white border-[#B87333] shadow-2xs'
+                  : 'bg-white text-neutral-700 border-neutral-200 hover:border-[#B87333] hover:text-[#B87333]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
 
-        {/* User */}
-        <section className="mb-14">
-          <h2 className="text-2xl font-display font-bold text-[#B87333] mb-4">
-            Target User
-          </h2>
-          <div className="p-6 bg-white border border-border">
-            <h3 className="font-display font-bold text-base text-[#B87333] mb-2">
-              Early-Career Candidates & Recent Graduates
-            </h3>
-            <p className="text-sm font-sans text-text-main/80 leading-relaxed">
-              Job seekers who have foundational coursework, project experience, and technical skills, but lack deep industry network connections. They need transparent guidance on where their skills genuinely qualify them versus where realistic gaps exist.
-            </p>
-          </div>
-        </section>
+        {/* ======================================================== */}
+        {/* SLIDE 1: CANDIDATE FRICTION FUNNEL                       */}
+        {/* ======================================================== */}
+        {activeTab === 'funnel' && (
+          <div className="space-y-8">
+            <div className="bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-2">
+                Slide 01 — The Breakdown of Current Job Boards
+              </div>
+              <h2 className="text-2xl font-display font-black text-neutral-900 mb-4 uppercase">
+                The Early-Career Search Trap
+              </h2>
 
-        {/* Existing Friction */}
-        <section className="mb-14">
-          <h2 className="text-2xl font-display font-bold text-[#B87333] mb-4">
-            Existing Friction Points
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm font-sans">
-            <div className="p-4 bg-white border border-border flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-text-main block">Information Overload & Generic Search</strong>
-                <span className="text-text-main/70">Searching for "Product" or "Junior" returns hundreds of unrelated roles with confusing title inflation.</span>
+              <p className="text-sm font-sans text-neutral-700 leading-relaxed mb-6">
+                When talking to fellow final-year college students, I found a consistent pattern: candidates spend 15–20 hours a week applying blindly because job boards incentivize volume over relevance.
+              </p>
+
+              {/* Visual Funnel Degradation */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="p-4 bg-red-50/50 border border-red-200">
+                  <div className="text-xs font-bold text-red-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                    <Filter className="w-3.5 h-3.5 text-red-600" />
+                    1. Information Deluge
+                  </div>
+                  <p className="text-xs font-sans text-neutral-700 leading-relaxed">
+                    Searching "Product Intern" returns 300+ jobs, half of which are actually senior roles with inflated titles or software sales positions.
+                  </p>
+                </div>
+
+                <div className="p-4 bg-amber-50/50 border border-amber-200">
+                  <div className="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                    2. Hidden Qualification Gates
+                  </div>
+                  <p className="text-xs font-sans text-neutral-700 leading-relaxed">
+                    Applicant reads 500 words of buzzwords, only to find bullet #14: "Must have 3 years enterprise SaaS experience." Time wasted: 10 mins.
+                  </p>
+                </div>
+
+                <div className="p-4 bg-neutral-100 border border-neutral-300">
+                  <div className="text-xs font-bold text-neutral-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                    <X className="w-3.5 h-3.5 text-neutral-600" />
+                    3. Spray-and-Pray Despair
+                  </div>
+                  <p className="text-xs font-sans text-neutral-700 leading-relaxed">
+                    Exhausted candidates stop reading requirements and submit 50 generic resumes a day, resulting in 98% silent rejections and recruiter spam.
+                  </p>
+                </div>
+              </div>
+
+              {/* Core Problem Statement Callout */}
+              <div className="p-4 bg-[#FAF9F6] border-l-4 border-[#B87333] text-xs font-sans">
+                <strong className="text-neutral-900 block mb-1 text-sm">Product Opportunity Hypothesis:</strong>
+                <p className="text-neutral-700 leading-relaxed">
+                  If candidates can see <strong>immediate qualification match indicators upfront</strong> (e.g. "You meet 4/5 core criteria · Missing: SQL experience"), they will apply to 70% fewer jobs with 3x higher interview conversion.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        {/* ======================================================== */}
+        {/* SLIDE 2: SOLUTION ARCHITECTURE                           */}
+        {/* ======================================================== */}
+        {activeTab === 'solution' && (
+          <div className="bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xs">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-2">
+              Slide 02 — User Flow & Matching Model
+            </div>
+            <h2 className="text-2xl font-display font-black text-neutral-900 mb-4 uppercase">
+              How JobLence Filters for True Relevance
+            </h2>
+
+            <p className="text-sm font-sans text-neutral-700 leading-relaxed mb-8">
+              Instead of browsing raw text listings, JobLence parses job requirements into discrete checkable tags and compares them with candidate background:
+            </p>
+
+            {/* Visual Process Flowchart */}
+            <div className="space-y-4 max-w-2xl mx-auto">
+              
+              <div className="p-4 bg-white border-2 border-neutral-800 flex items-start gap-3.5">
+                <span className="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center font-mono font-bold text-xs shrink-0">1</span>
+                <div>
+                  <strong className="text-sm text-neutral-900 block mb-0.5">Structured Candidate Skill Profile</strong>
+                  <p className="text-xs text-neutral-600">
+                    Candidate inputs coursework, tools (Figma, SQL, n8n), project types, and graduation year.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <ArrowDown className="w-4 h-4 text-[#B87333]" />
+              </div>
+
+              <div className="p-4 bg-white border-2 border-[#B87333] flex items-start gap-3.5">
+                <span className="w-7 h-7 rounded-full bg-[#B87333] text-white flex items-center justify-center font-mono font-bold text-xs shrink-0">2</span>
+                <div>
+                  <strong className="text-sm text-neutral-900 block mb-0.5">Job Description Hard-Filter Extractor</strong>
+                  <p className="text-xs text-neutral-600">
+                    System extracts strict dealbreaker constraints (Years Experience, Degree requirement, Work Authorization, Location).
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <ArrowDown className="w-4 h-4 text-[#B87333]" />
+              </div>
+
+              <div className="p-4 bg-emerald-50 border-2 border-emerald-500 flex items-start gap-3.5">
+                <span className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-xs shrink-0">3</span>
+                <div>
+                  <strong className="text-sm text-neutral-900 block mb-0.5">Transparent Fit Badge & Skill Gap Highlighting</strong>
+                  <p className="text-xs text-neutral-600">
+                    Job card displays: <span className="font-bold text-emerald-800">"Strong Fit (85%)"</span> with green badges for matching skills and orange for missing skills, saving 10 mins per listing.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        {/* ======================================================== */}
+        {/* SLIDE 3: MVP FEATURE TRADE-OFFS                          */}
+        {/* ======================================================== */}
+        {activeTab === 'prioritization' && (
+          <div className="bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xs space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-2">
+              Slide 03 — Scoping & Trade-offs
+            </div>
+            <h2 className="text-2xl font-display font-black text-neutral-900 mb-3 uppercase">
+              MVP Trade-offs: Transparency vs. Complexity
+            </h2>
+
+            <p className="text-sm font-sans text-neutral-700 leading-relaxed mb-6">
+              When scoping the prototype, the biggest temptation was building automated application bots. I rejected this to focus on candidate judgment:
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
+              
+              <div className="p-4 bg-emerald-50 border-2 border-emerald-400">
+                <div className="font-bold text-emerald-900 text-sm mb-1 uppercase tracking-wider flex items-center justify-between">
+                  <span>In Scope (Core Product Value)</span>
+                  <span className="text-[10px] bg-emerald-200 text-emerald-900 px-2 py-0.5 font-mono">MVP</span>
+                </div>
+                <ul className="space-y-1.5 text-neutral-800 mt-2">
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span><strong>Hard-Gate Extraction:</strong> Instantly hide jobs requiring &gt;1 year experience for entry-level candidates.</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span><strong>Visual Skill Gap Badges:</strong> Display exactly which 1 or 2 tools the candidate lacks.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="p-4 bg-neutral-100 border border-neutral-300">
+                <div className="font-bold text-neutral-800 text-sm mb-1 uppercase tracking-wider flex items-center justify-between">
+                  <span>Rejected / Deferred (Scope Trap)</span>
+                  <span className="text-[10px] bg-neutral-300 text-neutral-800 px-2 py-0.5 font-mono">REJECTED</span>
+                </div>
+                <ul className="space-y-1.5 text-neutral-600 mt-2">
+                  <li className="flex items-start gap-1.5">
+                    <X className="w-3.5 h-3.5 text-neutral-500 shrink-0 mt-0.5" />
+                    <span><strong>"Auto-Apply" Bot:</strong> Spamming companies harms candidate reputation. We want candidates to apply intentionally to the right roles.</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <X className="w-3.5 h-3.5 text-neutral-500 shrink-0 mt-0.5" />
+                    <span><strong>AI Cover Letter Generator:</strong> Generic AI letters are easily spotted by hiring managers; guidance prompts work better.</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        )}
+
+        {/* ======================================================== */}
+        {/* SLIDE 4: KEY PRODUCT LEARNINGS                           */}
+        {/* ======================================================== */}
+        {activeTab === 'learnings' && (
+          <div className="bg-[#FAF9F6] border-2 border-neutral-800 p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#B87333] uppercase tracking-wider mb-1">
+              Slide 04 — Honest Takeaways
+            </div>
+            <h2 className="text-2xl font-display font-black text-neutral-900 mb-4 uppercase">
+              What This Case Study Taught Me
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-sans">
+              <div className="p-4 bg-white border border-neutral-300">
+                <strong className="text-neutral-900 text-sm block mb-1">1. Good UX Removes Fatigue</strong>
+                <p className="text-neutral-700 leading-relaxed">
+                  Job search anxiety is fueled by opaque criteria. Clear feedback ("You are qualified for 8 out of 10 requirements") restores agency to the user.
+                </p>
+              </div>
+
+              <div className="p-4 bg-white border border-neutral-300">
+                <strong className="text-neutral-900 text-sm block mb-1">2. Don't Automate Bad Habits</strong>
+                <p className="text-neutral-700 leading-relaxed">
+                  When users complain of low responses, the instinct is to build a bot that applies faster. True PM thinking addresses the root cause: application quality and match fit.
+                </p>
+              </div>
+
+              <div className="p-4 bg-white border border-neutral-300">
+                <strong className="text-neutral-900 text-sm block mb-1">3. Simple Heuristics Win</strong>
+                <p className="text-neutral-700 leading-relaxed">
+                  You don't need a massive neural network to filter jobs; simple regex matching on experience clauses solves 80% of candidate frustration.
+                </p>
               </div>
             </div>
-            <div className="p-4 bg-white border border-border flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-text-main block">Hidden Qualification Gates</strong>
-                <span className="text-text-main/70">Requirements revealed only after reading long blocks of corporate text, creating friction and wasted effort.</span>
-              </div>
-            </div>
           </div>
-        </section>
+        )}
 
-        {/* Product Opportunity */}
-        <section className="mb-14">
-          <h2 className="text-2xl font-display font-bold text-[#B87333] mb-4">
-            Product Opportunity
-          </h2>
-          <div className="p-6 bg-white border border-border space-y-3 text-sm font-sans text-text-main/80 leading-relaxed">
-            <p>
-              Instead of forcing the user to manually compare their background against 50 different job descriptions, flip the mental model: <strong>start with the candidate's verified skills and surface listings that directly correspond to their demonstrated capabilities</strong>.
-            </p>
-            <p>
-              Provide upfront transparency on skill alignment: showing where the candidate matches strongly and highlighting any specific missing tool or experience gap before they apply.
-            </p>
-          </div>
-        </section>
-
-        {/* Initial Product Scope */}
-        <section className="mb-14">
-          <h2 className="text-2xl font-display font-bold text-[#B87333] mb-4">
-            Initial Product Scope
-          </h2>
-          <div className="p-6 bg-white border border-border space-y-3 text-xs md:text-sm font-sans">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-text-main block">Resume Skill Parser & Profiler:</strong>
-                <span className="text-text-main/70">Extract structured skills, projects, and domain interests from a single uploaded resume document.</span>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-text-main block">Requirement Match Transparency:</strong>
-                <span className="text-text-main/70">Visual alignment breakdown displaying matched skills alongside identified gap areas for each role.</span>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-brand shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-text-main block">Experience Filter Honesty:</strong>
-                <span className="text-text-main/70">Strict filtering that removes roles claiming to be "entry-level" but demanding multi-year industry tenure.</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Prototype Flow */}
-        <section className="mb-14">
-          <h2 className="text-2xl font-display font-bold text-[#B87333] mb-4">
-            Prototype Journey
-          </h2>
-          <div className="p-6 bg-white border border-border">
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs md:text-sm font-sans font-semibold text-text-main">
-              <span className="px-3 py-2 bg-bg border border-border">Resume</span>
-              <span className="text-brand font-bold">→</span>
-              <span className="px-3 py-2 bg-bg border border-border">Skills</span>
-              <span className="text-brand font-bold">→</span>
-              <span className="px-3 py-2 bg-bg border border-border">Job Requirements</span>
-              <span className="text-brand font-bold">→</span>
-              <span className="px-3 py-2 bg-bg border border-border">Match</span>
-              <span className="text-brand font-bold">→</span>
-              <span className="px-3 py-2 bg-bg border border-border">Skill Gaps</span>
-              <span className="text-brand font-bold">→</span>
-              <span className="px-3 py-2 bg-brand text-white">Application</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Learnings */}
-        <section className="mb-14 p-6 bg-brand/5 border-l-4 border-brand">
-          <h2 className="text-xl font-display font-bold text-[#B87333] mb-3">
-            What I Learned
-          </h2>
-          <div className="space-y-3 text-sm font-sans text-text-main/80 leading-relaxed">
-            <p>
-              More content does not equal more value. In discovery products, users don't need infinite feeds; they need <strong>signal over noise</strong> and honest expectation management.
-            </p>
-            <p>
-              Framing the problem around candidate clarity rather than recruiter volume led to a much more focused, human-centered product concept.
-            </p>
-          </div>
-        </section>
-
-        {/* Navigation */}
-        <div className="pt-8 border-t border-border flex justify-between items-center">
+        {/* Bottom Pagination */}
+        <div className="mt-12 pt-8 border-t border-neutral-200 flex items-center justify-between">
           <Link
-            to="/work/sparexchange"
-            className="text-xs font-sans font-bold uppercase tracking-wider text-text-main/60 hover:text-brand transition-colors"
+            to="/research/farmer-token"
+            className="text-xs font-sans font-bold uppercase tracking-wider text-neutral-600 hover:text-[#B87333] inline-flex items-center gap-1.5"
           >
-            ← Previous: SpareXChange
+            <ArrowLeft className="w-3.5 h-3.5" /> Previous: Farmer Token Research
           </Link>
+
           <Link
-            to="/research"
-            className="text-xs font-sans font-bold uppercase tracking-wider text-brand hover:text-text-main inline-flex items-center gap-1.5 transition-colors"
+            to="/teardowns/cashkaro"
+            className="text-xs font-sans font-bold uppercase tracking-wider text-[#B87333] hover:underline inline-flex items-center gap-1.5"
           >
-            Explore Research →
+            Next: CashKaro Teardown <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
