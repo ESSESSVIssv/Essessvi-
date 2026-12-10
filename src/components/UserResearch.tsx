@@ -19,7 +19,8 @@ import {
   Smartphone,
   Check,
   X,
-  FileSpreadsheet
+  FileSpreadsheet,
+  ExternalLink
 } from 'lucide-react';
 
 export default function UserResearch() {
@@ -48,12 +49,25 @@ export default function UserResearch() {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight text-[#B87333] mb-2 uppercase">
-            Mango Farmer Token System
-          </h1>
-          <p className="text-lg sm:text-xl font-bold text-neutral-800 mb-6">
-            On-Ground User Research & Queue Workflow Optimization in Agricultural Processing Centers
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+            <div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight text-[#B87333] mb-2 uppercase">
+                Mango Farmer Token System
+              </h1>
+              <p className="text-lg sm:text-xl font-bold text-neutral-800">
+                On-Ground User Research & Queue Workflow Optimization in Agricultural Processing Centers
+              </p>
+            </div>
+            <a
+              href="https://farmer-token.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#B87333] text-white font-sans font-bold text-xs uppercase tracking-wider hover:bg-neutral-900 transition-colors shrink-0 shadow-2xs"
+            >
+              <span>View Live Prototype</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
 
           {/* 30-Second Quick Scan Card */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 border-t border-neutral-200 text-xs">

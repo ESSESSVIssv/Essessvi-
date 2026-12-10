@@ -243,12 +243,12 @@ export default function Resume() {
                   </a>
                   <span>◇</span>
                   <a 
-                    href="https://essessvi.vercel.app" 
+                    href="https://ais-pre-kgvfukpkgrg6ymk6xigkuz-772909933897.asia-southeast1.run.app/work" 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="text-black hover:underline"
                   >
-                    Portfolio
+                    Portfolio (Work)
                   </a>
                 </div>
               </div>
@@ -321,7 +321,15 @@ export default function Resume() {
                 <div className="mb-2">
                   <div className="flex justify-between items-baseline mb-0.5">
                     <span className="text-[11.5px] font-bold text-black">
-                      SparexChange
+                      SparexChange{' '}
+                      <a
+                        href="https://sparexchange-tau.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[10px] font-normal text-[#B87333] underline ml-1"
+                      >
+                        [Live Prototype]
+                      </a>
                     </span>
                     <span className="text-[10.5px] font-bold text-black">
                       Jan '25 — Mar '25
@@ -338,7 +346,15 @@ export default function Resume() {
                 <div className="mb-2">
                   <div className="flex justify-between items-baseline mb-0.5">
                     <span className="text-[11.5px] font-bold text-black">
-                      Mango Farmer Token System
+                      Mango Farmer Token System{' '}
+                      <a
+                        href="https://farmer-token.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[10px] font-normal text-[#B87333] underline ml-1"
+                      >
+                        [Live Prototype]
+                      </a>
                     </span>
                     <span className="text-[10.5px] font-bold text-black">
                       Mar '26 — May '26
@@ -355,7 +371,15 @@ export default function Resume() {
                 <div className="mb-1">
                   <div className="flex justify-between items-baseline mb-0.5">
                     <span className="text-[11.5px] font-bold text-black">
-                      JobLence
+                      JobLence{' '}
+                      <a
+                        href="https://joblens-ten.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[10px] font-normal text-[#B87333] underline ml-1"
+                      >
+                        [Live Prototype]
+                      </a>
                     </span>
                     <span className="text-[10.5px] font-bold text-black">
                       May '26 — Jun '26

@@ -24,7 +24,7 @@ export const PERSONAL_INFO = {
   github: "https://github.com/vessessvi",
   resume: "/resume",
   resumePdf: "/Essessvi_Vadlamudi_Resume.pdf",
-  website: "https://essessvi.vercel.app",
+  website: "https://ais-pre-kgvfukpkgrg6ymk6xigkuz-772909933897.asia-southeast1.run.app/work",
   headline: "Building products around real user problems.",
   profile: "Aspiring Product Manager with hands-on experience building AI-powered WhatsApp workflows and three user-research-driven product projects. Skilled at identifying user problems, researching markets and competitors, mapping user journeys, and defining MVP features. Focused on using AI and automation to solve practical, real-world problems.",
   bio: "Aspiring Product Manager with hands-on experience building AI-powered WhatsApp workflows and three user-research-driven product projects. Skilled at identifying user problems, researching markets and competitors, mapping user journeys, and defining MVP features. Focused on using AI and automation to solve practical, real-world problems."

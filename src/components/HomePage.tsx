@@ -4,7 +4,7 @@
  */
 
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText, CheckCircle2, Bot, Users, Layers, Compass, Sparkles } from 'lucide-react';
+import { ArrowRight, FileText, ExternalLink, Bot, Users, Layers } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants';
 import profilePic from '../assets/essessvi-real-photo.jpg';
 
@@ -60,35 +60,44 @@ export default function HomePage() {
             {/* Scannable 3-Pillar Visual Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
               
-              <div className="bg-white border border-neutral-200 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 mb-1">
-                  <Bot className="w-4 h-4 text-[#B87333]" />
-                  AI Workflows
+              <Link to="/work/agentroomai" className="bg-white border border-neutral-200 p-3.5 shadow-2xs hover:border-[#B87333] transition-colors block group">
+                <div className="flex items-center justify-between text-xs font-bold text-neutral-900 mb-1">
+                  <span className="flex items-center gap-1.5">
+                    <Bot className="w-4 h-4 text-[#B87333]" />
+                    AI Workflows
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#B87333] group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-[11.5px] text-neutral-600 leading-relaxed">
                   Engineered automated WhatsApp order flows using n8n, OpenAI, and APIs at AgentRoomAI.
                 </p>
-              </div>
+              </Link>
 
-              <div className="bg-white border border-neutral-200 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 mb-1">
-                  <Users className="w-4 h-4 text-[#B87333]" />
-                  Field Research
+              <Link to="/research/farmer-token" className="bg-white border border-neutral-200 p-3.5 shadow-2xs hover:border-[#B87333] transition-colors block group">
+                <div className="flex items-center justify-between text-xs font-bold text-neutral-900 mb-1">
+                  <span className="flex items-center gap-1.5">
+                    <Users className="w-4 h-4 text-[#B87333]" />
+                    Field Research
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#B87333] group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-[11.5px] text-neutral-600 leading-relaxed">
                   Conducted 12 on-site farmer interviews at market yards to map queue bottlenecks.
                 </p>
-              </div>
+              </Link>
 
-              <div className="bg-white border border-neutral-200 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-neutral-900 mb-1">
-                  <Layers className="w-4 h-4 text-[#B87333]" />
-                  MVP Scoping
+              <Link to="/work/sparexchange" className="bg-white border border-neutral-200 p-3.5 shadow-2xs hover:border-[#B87333] transition-colors block group">
+                <div className="flex items-center justify-between text-xs font-bold text-neutral-900 mb-1">
+                  <span className="flex items-center gap-1.5">
+                    <Layers className="w-4 h-4 text-[#B87333]" />
+                    MVP Scoping
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#B87333] group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-[11.5px] text-neutral-600 leading-relaxed">
                   Designed automotive spare-parts discovery prototype with OTP escrow handoffs.
                 </p>
-              </div>
+              </Link>
 
             </div>
 
@@ -123,6 +132,42 @@ export default function HomePage() {
                 <FileText className="w-4 h-4" />
                 <span>View / Download Resume PDF</span>
               </Link>
+            </div>
+
+            {/* Direct Live Prototype Links */}
+            <div className="mt-5 pt-4 border-t border-neutral-200/80 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+              <span className="font-bold text-neutral-500 uppercase tracking-wider text-[11px]">
+                Live Prototypes:
+              </span>
+              <a
+                href="https://sparexchange-tau.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-neutral-800 hover:text-[#B87333] transition-colors"
+              >
+                <span>SpareXChange</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <span className="text-neutral-300">·</span>
+              <a
+                href="https://farmer-token.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-neutral-800 hover:text-[#B87333] transition-colors"
+              >
+                <span>Mango Farmer Token</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+              <span className="text-neutral-300">·</span>
+              <a
+                href="https://joblens-ten.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-neutral-800 hover:text-[#B87333] transition-colors"
+              >
+                <span>JobLence</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
 
           </div>

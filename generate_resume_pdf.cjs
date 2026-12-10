@@ -31,24 +31,26 @@ function createResumePDF() {
   y += 15;
   doc.setFont('times', 'normal');
   doc.setFontSize(9.5);
-  const contactText = '9392964456  ◇  vessessvi2005@gmail.com  ◇  Chittoor, Andhra Pradesh, India  ◇  LinkedIn  ◇  GitHub  ◇  Portfolio';
+  const contactText = '9392964456  ◇  vessessvi2005@gmail.com  ◇  Chittoor, Andhra Pradesh, India  ◇  LinkedIn  ◇  GitHub  ◇  Portfolio (Work)';
   doc.text(contactText, pageWidth / 2, y, { align: 'center' });
 
-  // Add clickable links over contact items
-  // Phone link
-  // doc.linkWithText could be done or link rect
+  // Compute exact clickable link coordinates
   const contactY = y - 8;
-  // Estimate positions for clickable links:
-  // LinkedIn
-  doc.link(355, contactY, 40, 11, { url: 'https://linkedin.com/in/essessvi-vadlamudi' });
-  // GitHub
-  doc.link(405, contactY, 35, 11, { url: 'https://github.com/vessessvi' });
-  // Portfolio
-  doc.link(450, contactY, 45, 11, { url: 'https://essessvi.vercel.app' });
-  // Email
-  doc.link(115, contactY, 110, 11, { url: 'mailto:vessessvi2005@gmail.com' });
-  // Phone
-  doc.link(50, contactY, 55, 11, { url: 'tel:9392964456' });
+  const contactStartX = (pageWidth - doc.getTextWidth(contactText)) / 2;
+  const addInlineContactLink = (label, url) => {
+    const idx = contactText.indexOf(label);
+    if (idx !== -1) {
+      const prefixWidth = doc.getTextWidth(contactText.slice(0, idx));
+      const labelWidth = doc.getTextWidth(label);
+      doc.link(contactStartX + prefixWidth, contactY, labelWidth, 11, { url });
+    }
+  };
+
+  addInlineContactLink('9392964456', 'tel:9392964456');
+  addInlineContactLink('vessessvi2005@gmail.com', 'mailto:vessessvi2005@gmail.com');
+  addInlineContactLink('LinkedIn', 'https://linkedin.com/in/essessvi-vadlamudi');
+  addInlineContactLink('GitHub', 'https://github.com/vessessvi');
+  addInlineContactLink('Portfolio (Work)', 'https://ais-pre-kgvfukpkgrg6ymk6xigkuz-772909933897.asia-southeast1.run.app/work');
 
   function drawSectionHeader(title) {
     y += 16;
@@ -146,12 +148,33 @@ function createResumePDF() {
   // 4. PROJECTS
   drawSectionHeader('PROJECTS');
   
+  // Helper to draw project title with inline [Live Prototype] link
+  function drawProjectHeader(title, prototypeUrl, dateLabel) {
+    doc.setFont('times', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(0, 0, 0);
+    doc.text(title, leftMargin, y);
+    const titleWidth = doc.getTextWidth(title);
+
+    if (prototypeUrl) {
+      const linkLabel = ' [Live Prototype]';
+      doc.setFont('times', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(184, 115, 51);
+      doc.text(linkLabel, leftMargin + titleWidth + 4, y);
+      const linkWidth = doc.getTextWidth(linkLabel);
+      doc.link(leftMargin + titleWidth + 4, y - 8, linkWidth, 11, { url: prototypeUrl });
+      doc.setTextColor(0, 0, 0);
+    }
+
+    doc.setFont('times', 'bold');
+    doc.setFontSize(10);
+    doc.text(dateLabel, rightMargin, y, { align: 'right' });
+    y += 12;
+  }
+
   // Project 1: SparexChange
-  doc.setFont('times', 'bold');
-  doc.setFontSize(10);
-  doc.text('SparexChange', leftMargin, y);
-  doc.text("Jan '25 — Mar '25", rightMargin, y, { align: 'right' });
-  y += 12;
+  drawProjectHeader('SparexChange', 'https://sparexchange-tau.vercel.app', "Jan '25 — Mar '25");
 
   const spareBullets = [
     'Conducted market research and competitor analysis to identify customer needs, market gaps, and friction points in the automobile spare-parts buying journey.',
@@ -169,11 +192,7 @@ function createResumePDF() {
   y += 2;
 
   // Project 2: Mango Farmer Token System
-  doc.setFont('times', 'bold');
-  doc.setFontSize(10);
-  doc.text('Mango Farmer Token System', leftMargin, y);
-  doc.text("Mar '26 — May '26", rightMargin, y, { align: 'right' });
-  y += 12;
+  drawProjectHeader('Mango Farmer Token System', 'https://farmer-token.vercel.app', "Mar '26 — May '26");
 
   const farmerBullets = [
     'Conducted field-based user research by observing farmers and factory staff and speaking directly with farmers to understand their day-to-day challenges with token and queue processes.',
@@ -191,11 +210,7 @@ function createResumePDF() {
   y += 2;
 
   // Project 3: JobLence
-  doc.setFont('times', 'bold');
-  doc.setFontSize(10);
-  doc.text('JobLence', leftMargin, y);
-  doc.text("May '26 — Jun '26", rightMargin, y, { align: 'right' });
-  y += 12;
+  drawProjectHeader('JobLence', 'https://joblens-ten.vercel.app/', "May '26 — Jun '26");
 
   const jobBullets = [
     'Identified job-search friction among students and early-career candidates.',
@@ -247,7 +262,7 @@ function createResumePDF() {
   fs.writeFileSync(path.join(__dirname, 'public', 'Essessvi_Vadlamudi_Resume.pdf'), Buffer.from(pdfOutput));
   fs.writeFileSync(path.join(__dirname, 'public', 'resume.pdf'), Buffer.from(pdfOutput));
 
-  console.log('Resume PDF generated successfully at public/Essessvi_Vadlamudi_Resume.pdf and public/resume.pdf');
+  console.log(`Resume PDF generated successfully at public/Essessvi_Vadlamudi_Resume.pdf and public/resume.pdf (Final Y: ${y.toFixed(1)} / 841.89 pt)`);
 }
 
 createResumePDF();

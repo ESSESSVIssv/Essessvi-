@@ -45,7 +45,7 @@ export default function Contact() {
             <strong>Let's talk about products.</strong>
           </h1>
           <p className="text-sm sm:text-base md:text-lg font-sans text-neutral-700 max-w-2xl leading-relaxed">
-            I'm a product-focused CSE graduate actively seeking an <strong className="text-neutral-950 font-bold">Associate Product Manager (APM)</strong> role, <strong className="text-neutral-950 font-bold">Junior PM</strong> position, or <strong className="text-neutral-950 font-bold">Product Management Internship</strong>.
+            I'm a B.Tech CSE graduate actively seeking <strong className="text-neutral-950 font-bold">Product Management Intern</strong> and <strong className="text-neutral-950 font-bold">APM Intern</strong> opportunities.
           </p>
         </div>
 
@@ -257,13 +257,23 @@ export default function Contact() {
               </div>
             </div>
 
-            <Link
-              to="/resume"
-              className="w-full sm:w-auto text-center px-6 py-3.5 bg-[#B87333] text-white font-sans font-bold text-xs uppercase tracking-wider hover:bg-neutral-900 transition-colors inline-flex items-center justify-center gap-2 shadow-xs shrink-0 cursor-pointer"
-            >
-              <span>View Resume</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to="/work"
+                className="w-full sm:w-auto text-center px-5 py-3.5 bg-white border border-neutral-300 text-neutral-900 font-sans font-bold text-xs uppercase tracking-wider hover:border-[#B87333] hover:text-[#B87333] transition-colors inline-flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
+              >
+                <span>View Work & Prototypes</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                to="/resume"
+                className="w-full sm:w-auto text-center px-6 py-3.5 bg-[#B87333] text-white font-sans font-bold text-xs uppercase tracking-wider hover:bg-neutral-900 transition-colors inline-flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+              >
+                <span>View Resume</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
 
           </div>
         </div>

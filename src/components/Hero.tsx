@@ -24,7 +24,7 @@ export default function Hero() {
         {/* Recruiter Quick Status Banner */}
         <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand/10 border border-brand/20 text-brand text-xs font-sans font-semibold tracking-wide mb-6">
           <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-          <span>Open to APM · Junior PM · Product Management Internship</span>
+          <span>Open to Product Management Intern · APM Intern Opportunities</span>
         </div>
 
         {/* Hero Title */}

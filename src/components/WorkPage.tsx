@@ -7,6 +7,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
+  ExternalLink,
   CheckCircle2, 
   Sparkles, 
   Layers, 
@@ -46,6 +47,7 @@ export default function WorkPage() {
       solution: "Designed a dual-sided marketplace prototype with make/model/year compatibility filtering, standardized 3-angle photo grading, and OTP escrow handover.",
       tools: ["User Journey Mapping", "Dual-Sided Marketplace", "OTP Escrow Flow", "MVP Scoping"],
       link: "/work/sparexchange",
+      liveUrl: "https://sparexchange-tau.vercel.app",
       icon: Layers
     },
     {
@@ -60,6 +62,7 @@ export default function WorkPage() {
       solution: "Conducted 12 field interviews and designed an SMS-backed staggered digital token queue system built specifically for low-literacy users.",
       tools: ["Contextual Observation", "Direct User Interviews", "Queue Journey Mapping", "Low-Tech UX"],
       link: "/research/farmer-token",
+      liveUrl: "https://farmer-token.vercel.app",
       icon: Users
     },
     {
@@ -74,6 +77,7 @@ export default function WorkPage() {
       solution: "Scoped a candidate-first job discovery engine that extracts hard gate requirements upfront and provides transparent fit/gap match badges.",
       tools: ["Discovery Friction Analysis", "Search Relevance", "Candidate Journey Mapping", "MVP Scoping"],
       link: "/work/joblence",
+      liveUrl: "https://joblens-ten.vercel.app/",
       icon: Search
     },
     {
@@ -178,13 +182,27 @@ export default function WorkPage() {
                     ))}
                   </div>
 
-                  <Link
-                    to={project.link}
-                    className="inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-[#B87333] group-hover:translate-x-1 transition-transform shrink-0"
-                  >
-                    <span>Read Visual Case Study</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4 shrink-0">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-wider text-neutral-700 hover:text-[#B87333] border border-neutral-300 px-3 py-1.5 bg-white hover:border-[#B87333] transition-colors"
+                      >
+                        <span>Live Prototype</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+
+                    <Link
+                      to={project.link}
+                      className="inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-[#B87333] group-hover:translate-x-1 transition-transform"
+                    >
+                      <span>Read Visual Case Study</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             );
