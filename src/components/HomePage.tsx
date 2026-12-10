@@ -109,10 +109,6 @@ export default function HomePage() {
               <span>Customer Journey Mapping</span>
               <span className="text-neutral-300">•</span>
               <span>Prompt Engineering</span>
-              <span className="text-neutral-300">•</span>
-              <span>MVP Definition</span>
-              <span className="text-neutral-300">•</span>
-              <span>SQL & Analytics</span>
             </div>
 
             {/* Primary Actions */}
