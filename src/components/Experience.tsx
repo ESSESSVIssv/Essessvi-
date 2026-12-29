@@ -21,12 +21,17 @@ import {
   Search,
   MessageSquare,
   Zap,
-  Target
+  Target,
+  AlertTriangle,
+  Lightbulb,
+  ImageIcon,
+  FileText,
+  ShieldCheck
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { EXPERIENCE, CLUBS } from '../constants';
+import { EXPERIENCE, CLUBS, SMARTRECAP_DETAILS } from '../constants';
 
-type SegmentTab = 'all' | 'agentroomai' | 'products' | 'field' | 'leadership';
+type SegmentTab = 'all' | 'pm' | 'agentroomai' | 'products' | 'field' | 'leadership';
 
 export default function Experience() {
   const [activeSegment, setActiveSegment] = useState<SegmentTab>('all');
@@ -60,7 +65,11 @@ export default function Experience() {
           </p>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-8">
+            <div className="bg-white border border-[#B87333]/50 p-3.5 shadow-2xs">
+              <div className="text-xl sm:text-2xl font-black font-display text-[#B87333]">SmartRecap</div>
+              <div className="text-[11px] font-sans font-semibold text-neutral-500 uppercase tracking-wider mt-0.5">PM Intern · 2 Months</div>
+            </div>
             <div className="bg-white border border-neutral-200 p-3.5 shadow-2xs">
               <div className="text-xl sm:text-2xl font-black font-display text-[#B87333]">AgentRoomAI</div>
               <div className="text-[11px] font-sans font-semibold text-neutral-500 uppercase tracking-wider mt-0.5">Product & AI Intern</div>
@@ -88,6 +97,7 @@ export default function Experience() {
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'all', label: 'All Experience' },
+              { id: 'pm', label: 'Product Management Experience (SmartRecap)' },
               { id: 'agentroomai', label: 'AgentRoomAI (Work Experience)' },
               { id: 'products', label: 'Product Initiatives & MVPs' },
               { id: 'field', label: 'Field Systems & Teardowns' },
@@ -109,7 +119,334 @@ export default function Experience() {
         </div>
 
         {/* ======================================================== */}
-        {/* SEGMENT 1: AGENTROOMAI (FEATURED WORK EXPERIENCE)        */}
+        {/* SEGMENT 1: PRODUCT MANAGEMENT EXPERIENCE — SMARTRECAP    */}
+        {/* ======================================================== */}
+        {(activeSegment === 'all' || activeSegment === 'pm') && (
+          <section id="smartrecap" className="mb-16">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="p-2 bg-[#B87333]/10 border border-[#B87333]/30 text-[#B87333]">
+                <Briefcase className="w-5 h-5" />
+              </span>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-display font-black text-neutral-900 uppercase tracking-tight">
+                  1. Product Management Experience — SmartRecap
+                </h2>
+                <p className="text-xs font-sans text-neutral-500 uppercase tracking-wider font-semibold">
+                  AI Product Management · SkillMe · 2 Months
+                </p>
+              </div>
+            </div>
+
+            {/* Primary SmartRecap Spotlight Card */}
+            <div className="bg-white border-2 border-[#B87333] p-6 sm:p-8 md:p-10 shadow-sm relative overflow-hidden">
+
+              {/* Top Badges */}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#B87333] text-white text-[11px] font-sans font-bold uppercase tracking-wider">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Product Management Experience
+                  </span>
+                  <span className="px-2.5 py-1 bg-neutral-100 text-neutral-800 border border-neutral-200 text-[11px] font-sans font-bold uppercase tracking-wider">
+                    {SMARTRECAP_DETAILS.projectType}
+                  </span>
+                </div>
+
+                <span className="text-xs font-mono font-bold text-neutral-600 uppercase tracking-widest">
+                  Duration: {SMARTRECAP_DETAILS.duration}
+                </span>
+              </div>
+
+              {/* Header Row */}
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-neutral-200 mb-6">
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-display font-black text-[#B87333] uppercase mb-1.5">
+                    {SMARTRECAP_DETAILS.project}
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm sm:text-base font-sans font-bold text-neutral-800">
+                    <span>{SMARTRECAP_DETAILS.role}</span>
+                    <span className="text-neutral-300">•</span>
+                    <span>{SMARTRECAP_DETAILS.organisation}</span>
+                    <span className="text-neutral-300">•</span>
+                    <span>{SMARTRECAP_DETAILS.duration}</span>
+                  </div>
+                </div>
+
+                <a
+                  href={SMARTRECAP_DETAILS.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#B87333] text-white font-sans text-xs font-bold uppercase tracking-wider hover:bg-neutral-900 transition-colors shadow-xs shrink-0 min-h-[44px]"
+                >
+                  <span>View Live Prototype</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+
+              {/* Project Description */}
+              <div className="p-4 sm:p-5 bg-[#FAF9F6] border-l-4 border-[#B87333] mb-8 space-y-2.5">
+                <div className="text-xs font-sans font-bold uppercase tracking-wider text-[#B87333]">
+                  Project Description
+                </div>
+                {SMARTRECAP_DETAILS.descriptions.map((para, idx) => (
+                  <p key={idx} className="text-sm sm:text-base font-sans text-neutral-800 leading-relaxed font-medium">
+                    {para}
+                  </p>
+                ))}
+              </div>
+
+              {/* Project Metrics & Achievements Cards */}
+              <div className="mb-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+                  <h4 className="text-xs font-sans font-bold uppercase tracking-widest text-[#B87333]">
+                    Project Metrics & Achievements
+                  </h4>
+                  <span className="text-[11px] font-sans text-neutral-500">
+                    Actual research, documented specs, prototype checks & proposed metrics clearly distinguished
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {SMARTRECAP_DETAILS.metrics.map((metric, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 bg-[#FAF9F6] border border-neutral-200 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2 mb-1.5">
+                          <span className="text-2xl font-display font-black text-[#B87333] leading-none">
+                            {metric.value}
+                          </span>
+                          <span className={`px-2 py-0.5 border text-[10px] font-sans font-bold uppercase tracking-wider shrink-0 ${metric.categoryStyle}`}>
+                            {metric.category}
+                          </span>
+                        </div>
+                        <div className="text-xs font-sans font-bold text-neutral-900">
+                          {metric.label}
+                        </div>
+                      </div>
+                      <div className="text-[11px] font-sans text-neutral-500 mt-1.5 pt-1.5 border-t border-neutral-200/70">
+                        {metric.note}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-3 p-3 bg-blue-50/70 border border-blue-200 text-xs font-sans text-blue-900 flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                  <span>
+                    <strong>Note:</strong> The 100% pass rate applies only to the five tested prototype scenarios (5/5) and is <strong>not</strong> presented as overall AI accuracy. The 8 metrics are proposed launch metrics.
+                  </span>
+                </div>
+              </div>
+
+              {/* Responsibilities & Contributions */}
+              <div className="mb-8">
+                <h4 className="text-xs font-sans font-bold uppercase tracking-widest text-neutral-500 mb-3">
+                  Responsibilities & Contributions
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {SMARTRECAP_DETAILS.responsibilities.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 bg-white border border-neutral-200 flex items-start gap-2.5"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#B87333] shrink-0 mt-0.5" />
+                      <div className="text-xs sm:text-sm font-sans text-neutral-700 leading-relaxed">
+                        <strong className="text-neutral-900">{item.title}:</strong> {item.detail}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Key Product Decisions */}
+              <div className="mb-8 pt-6 border-t border-neutral-200">
+                <h4 className="text-xs font-sans font-bold uppercase tracking-widest text-[#B87333] mb-3">
+                  Key Product Decisions
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {SMARTRECAP_DETAILS.productDecisions.map((decision, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3 bg-[#FAF9F6] border border-neutral-200 flex items-start gap-2 text-xs sm:text-sm font-sans text-neutral-800"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#B87333] shrink-0 mt-1" />
+                      <span>{decision}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Key Challenges & Key Learnings */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 pt-6 border-t border-neutral-200">
+                <div className="p-4 bg-amber-50/40 border border-amber-200">
+                  <div className="flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-amber-800 mb-3">
+                    <AlertTriangle className="w-4 h-4" />
+                    Key Challenges
+                  </div>
+                  <ul className="space-y-2">
+                    {SMARTRECAP_DETAILS.challenges.map((challenge, idx) => (
+                      <li key={idx} className="text-xs sm:text-sm font-sans text-neutral-800 flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 shrink-0" />
+                        <span>{challenge}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-4 bg-emerald-50/40 border border-emerald-200">
+                  <div className="flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-emerald-800 mb-3">
+                    <Lightbulb className="w-4 h-4" />
+                    Key Learnings
+                  </div>
+                  <ul className="space-y-2">
+                    {SMARTRECAP_DETAILS.learnings.map((learning, idx) => (
+                      <li key={idx} className="text-xs sm:text-sm font-sans text-neutral-800 flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
+                        <span>{learning}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Actual Application Screenshot Placeholders */}
+              <div className="mb-8 pt-6 border-t border-neutral-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  <h4 className="text-xs font-sans font-bold uppercase tracking-widest text-neutral-600 flex items-center gap-1.5">
+                    <ImageIcon className="w-3.5 h-3.5 text-[#B87333]" />
+                    Application Screenshots (Placeholders for Actual Captures)
+                  </h4>
+                  <a
+                    href={SMARTRECAP_DETAILS.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-sans font-bold uppercase tracking-wider text-[#B87333] hover:underline"
+                  >
+                    <span>Open Live Prototype</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {SMARTRECAP_DETAILS.screenshots.map((shot) => (
+                    <div
+                      key={shot.number}
+                      className="border-2 border-dashed border-neutral-300 bg-[#FAF9F6] p-4 flex flex-col justify-between min-h-[160px]"
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-mono text-[10px] font-bold text-[#B87333]">
+                          SCREENSHOT {shot.number}
+                        </span>
+                        <span className="text-[10px] font-sans font-semibold uppercase text-neutral-500">
+                          Placeholder
+                        </span>
+                      </div>
+                      <div className="text-center my-2">
+                        <ImageIcon className="w-6 h-6 text-neutral-400 mx-auto mb-1.5" />
+                        <div className="text-xs font-sans font-bold text-neutral-900">
+                          {shot.title}
+                        </div>
+                      </div>
+                      <div className="text-[11px] font-sans text-neutral-500 text-center">
+                        Actual screenshot slot
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Weekly Project Deliverables */}
+              <div className="mb-8 pt-6 border-t border-neutral-200">
+                <h4 className="text-xs font-sans font-bold uppercase tracking-widest text-neutral-600 mb-3 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-[#B87333]" />
+                  Weekly Project Deliverables
+                </h4>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {SMARTRECAP_DETAILS.deliverables.map((del) => (
+                    <div
+                      key={del.week}
+                      className="p-3 bg-[#FAF9F6] border border-neutral-200 flex items-center justify-between gap-3"
+                    >
+                      <div className="text-xs sm:text-sm font-sans text-neutral-800">
+                        <strong className="text-[#B87333] font-mono text-[11px] uppercase mr-2">{del.week}</strong>
+                        <span className="font-semibold">{del.title}</span>
+                      </div>
+                      {del.url ? (
+                        <a
+                          href={del.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] font-sans font-bold uppercase tracking-wider text-[#B87333] hover:underline shrink-0"
+                        >
+                          Open
+                        </a>
+                      ) : (
+                        <span className="px-2 py-0.5 bg-white border border-dashed border-neutral-300 text-[10px] font-sans font-semibold uppercase text-neutral-500 shrink-0">
+                          Link Pending
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Demonstrated Competencies */}
+              <div className="mb-8 pt-6 border-t border-neutral-200">
+                <div className="text-xs font-sans font-bold uppercase tracking-wider text-neutral-500 mb-2.5">
+                  Demonstrated Competencies:
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {SMARTRECAP_DETAILS.productSkills.map((skill, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="text-xs font-sans font-semibold bg-[#FAF9F6] border border-neutral-300 px-3 py-1 text-neutral-800"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Action Bar */}
+              <div className="pt-6 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FAF9F6] -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 md:-mx-10 md:-mb-10 p-6">
+                <div>
+                  <div className="font-bold text-sm text-neutral-900">
+                    Explore the SmartRecap prototype or dedicated slide-style view
+                  </div>
+                  <div className="text-xs text-neutral-600 font-sans">
+                    Product Management Intern · SkillMe · 2 Months
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    href={SMARTRECAP_DETAILS.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-neutral-300 text-neutral-900 font-sans text-xs font-bold uppercase tracking-wider hover:border-[#B87333] hover:text-[#B87333] transition-colors"
+                  >
+                    <span>Live Prototype</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <Link
+                    to="/work/smartrecap"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#B87333] text-white font-sans text-xs font-bold uppercase tracking-wider hover:bg-[#A0622A] transition-colors shadow-xs"
+                  >
+                    <span>View Case Study</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+
+            </div>
+          </section>
+        )}
+
+        {/* ======================================================== */}
+        {/* SEGMENT 2: AGENTROOMAI (FEATURED WORK EXPERIENCE)        */}
         {/* ======================================================== */}
         {(activeSegment === 'all' || activeSegment === 'agentroomai') && agentRoomExperience && (
           <section className="mb-16">
@@ -119,7 +456,7 @@ export default function Experience() {
               </span>
               <div>
                 <h2 className="text-xl sm:text-2xl font-display font-black text-neutral-900 uppercase tracking-tight">
-                  1. Industry Experience — AgentRoomAI
+                  2. Industry Experience — AgentRoomAI
                 </h2>
                 <p className="text-xs font-sans text-neutral-500 uppercase tracking-wider font-semibold">
                   Conversational Commerce Automation · Intent Extraction · LLM Workflows
@@ -308,7 +645,7 @@ export default function Experience() {
               </span>
               <div>
                 <h2 className="text-xl sm:text-2xl font-display font-black text-neutral-900 uppercase tracking-tight">
-                  2. Product Inventions & Marketplaces
+                  3. Product Inventions & Marketplaces
                 </h2>
                 <p className="text-xs font-sans text-neutral-500 uppercase tracking-wider font-semibold">
                   Dual-Sided Marketplaces · QR/OTP Transaction Flows · Job Discovery UX
@@ -399,7 +736,7 @@ export default function Experience() {
               </span>
               <div>
                 <h2 className="text-xl sm:text-2xl font-display font-black text-neutral-900 uppercase tracking-tight">
-                  3. Field Research & Product Teardowns
+                  4. Field Research & Product Teardowns
                 </h2>
                 <p className="text-xs font-sans text-neutral-500 uppercase tracking-wider font-semibold">
                   Primary User Inquiries · Agricultural Queue UX · Funnel Conversion Audits
@@ -473,7 +810,7 @@ export default function Experience() {
               </span>
               <div>
                 <h2 className="text-xl sm:text-2xl font-display font-black text-neutral-900 uppercase tracking-tight">
-                  4. Campus Leadership & Organizations
+                  5. Campus Leadership & Organizations
                 </h2>
                 <p className="text-xs font-sans text-neutral-500 uppercase tracking-wider font-semibold">
                   Department Coordination · Community Programs · Operations

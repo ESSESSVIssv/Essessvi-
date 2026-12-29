@@ -67,7 +67,225 @@ export const EDUCATION = [
   }
 ];
 
+export const SMARTRECAP_DETAILS = {
+  project: "SmartRecap – AI Meeting Memory Platform",
+  shortName: "SmartRecap",
+  role: "Product Management Intern",
+  organisation: "SkillMe",
+  duration: "2 Months",
+  projectType: "AI Product Management",
+  liveUrl: "https://smartrecap.ai.studio/",
+  descriptions: [
+    "Worked on SmartRecap, an AI-powered meeting memory platform designed to help small teams capture important meeting discussions, decisions, action items, responsible people, and deadlines.",
+    "The product allows users to paste meeting transcripts and converts them into structured meeting notes using AI. Users can review, edit, and approve the generated content before saving it."
+  ],
+  responsibilities: [
+    {
+      title: "User Research",
+      detail: "Conducted user research through a survey with 15 respondents to identify meeting-related problems and user needs."
+    },
+    {
+      title: "Competitive Analysis",
+      detail: "Analysed three existing products: Otter.ai, Fireflies.ai, and Zoom AI Companion to understand competitor capabilities and limitations."
+    },
+    {
+      title: "Problem Definition",
+      detail: "Identified problems related to forgotten meeting discussions, unclear task ownership, missed deadlines, and poor follow-up."
+    },
+    {
+      title: "Product Strategy",
+      detail: "Defined the target audience, product vision, goals, V1 scope, and future product opportunities."
+    },
+    {
+      title: "PRD Development",
+      detail: "Created a Product Requirements Document covering user stories, acceptance criteria, 15 functional requirements, and product specifications."
+    },
+    {
+      title: "AI Prompt Engineering",
+      detail: "Designed structured AI instructions to generate transcript-grounded meeting summaries, decisions, action items, owners, deadlines, and unresolved questions."
+    },
+    {
+      title: "AI Evaluation",
+      detail: "Created a 10-scenario evaluation plan to assess AI output quality, including hallucinations, missing information, incorrect ownership, and deadline extraction."
+    },
+    {
+      title: "Prototyping",
+      detail: "Developed a working prototype covering meeting input, AI-generated notes, review, editing, and approval workflows."
+    },
+    {
+      title: "Stakeholder Feedback",
+      detail: "Collected feedback, identified product risks, and revised the product direction based on reviewer suggestions."
+    },
+    {
+      title: "Launch Planning",
+      detail: "Defined rollout phases, success metrics, analytics requirements, safety guardrails, and numerical kill/iterate criteria."
+    }
+  ],
+  metrics: [
+    {
+      value: "2 Months",
+      label: "Overall Project Duration",
+      category: "Duration",
+      categoryStyle: "bg-neutral-100 text-neutral-700 border-neutral-200",
+      note: "End-to-end PM engagement"
+    },
+    {
+      value: "15",
+      label: "Survey Respondents",
+      category: "Actual Research",
+      categoryStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+      note: "Primary user survey sample"
+    },
+    {
+      value: "80%",
+      label: "Selected 1 of 4 Core Problems",
+      category: "Survey Result",
+      categoryStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+      note: "Actual survey response finding"
+    },
+    {
+      value: "3",
+      label: "Competitors Analysed",
+      category: "Actual Research",
+      categoryStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+      note: "Otter.ai, Fireflies.ai, Zoom AI Companion"
+    },
+    {
+      value: "15",
+      label: "Functional Requirements",
+      category: "Documented Spec",
+      categoryStyle: "bg-amber-50 text-amber-800 border-amber-200",
+      note: "Captured in PRD"
+    },
+    {
+      value: "10",
+      label: "AI Evaluation Scenarios",
+      category: "Documented Plan",
+      categoryStyle: "bg-amber-50 text-amber-800 border-amber-200",
+      note: "Hallucinations, owners, deadlines"
+    },
+    {
+      value: "100%",
+      label: "Pass Rate (5/5 Tested Scenarios)",
+      category: "Reported Prototype Test",
+      categoryStyle: "bg-blue-50 text-blue-800 border-blue-200",
+      note: "5 tested scenarios only — not overall AI accuracy"
+    },
+    {
+      value: "8",
+      label: "Adoption, Quality & Safety Metrics",
+      category: "Proposed Metrics",
+      categoryStyle: "bg-neutral-100 text-neutral-700 border-neutral-300",
+      note: "Defined for launch & monitoring"
+    },
+    {
+      value: "5",
+      label: "Main Prototype Workflow States",
+      category: "Prototype",
+      categoryStyle: "bg-amber-50 text-amber-800 border-amber-200",
+      note: "Input, generate, review, edit, approve"
+    }
+  ],
+  workflowStates: [
+    { step: "01", title: "Meeting Input", desc: "Paste raw meeting transcript manually (V1 scope)." },
+    { step: "02", title: "AI-Generated Notes", desc: "Structured summary, decisions, actions, owners, deadlines." },
+    { step: "03", title: "Review Before Saving", desc: "Check transcript evidence & 'Not specified' markers." },
+    { step: "04", title: "Edit Content", desc: "Refine wording, owners, dates, or suggestions inline." },
+    { step: "05", title: "Approve & Save", desc: "Mandatory user approval before storing final notes." }
+  ],
+  productDecisions: [
+    "Focused the initial product direction on small teams.",
+    "Kept manual transcript input in V1.",
+    "Made user review and approval mandatory before saving.",
+    "Required transcript evidence for action items.",
+    "Used \"Not specified\" when owners or deadlines were missing.",
+    "Separated confirmed decisions from suggestions.",
+    "Kept automatic recording, persistent conversational memory, PDF export, and cross-meeting task tracking as future V2 opportunities."
+  ],
+  challenges: [
+    "Preventing AI hallucinations.",
+    "Extracting accurate action items and deadlines.",
+    "Identifying the correct task owner.",
+    "Maintaining user trust in AI-generated information.",
+    "Differentiating SmartRecap from established meeting-assistant products."
+  ],
+  learnings: [
+    "AI-generated outputs must be grounded in source information.",
+    "Product differentiation matters in competitive markets.",
+    "Narrowing the target audience improves product focus.",
+    "User approval is important when AI generates important meeting information.",
+    "Product success should be measured through user value and follow-through, not simply the number of AI-generated summaries."
+  ],
+  screenshots: [
+    {
+      number: "01",
+      title: "Meeting Input Screen",
+      caption: "Actual application screenshot placeholder — paste transcript intake interface."
+    },
+    {
+      number: "02",
+      title: "AI-Generated Notes / Review Before Saving",
+      caption: "Actual application screenshot placeholder — structured summary, decisions, and action items review."
+    },
+    {
+      number: "03",
+      title: "Edit and Approve & Save Workflow",
+      caption: "Actual application screenshot placeholder — inline editing and mandatory approval before saving."
+    }
+  ],
+  deliverables: [
+    {
+      week: "Week 1",
+      title: "User Research and Competitive Analysis",
+      url: null as string | null
+    },
+    {
+      week: "Week 2",
+      title: "PRD, AI Prompt Specification and Evaluation Plan",
+      url: null as string | null
+    },
+    {
+      week: "Week 3",
+      title: "Clickable Prototype and Stakeholder Narrative",
+      url: null as string | null
+    },
+    {
+      week: "Week 4",
+      title: "Launch Plan, Metrics Dashboard and Final Case Study",
+      url: null as string | null
+    }
+  ],
+  productSkills: [
+    "AI Product Management",
+    "User Research",
+    "Competitive Analysis",
+    "PRD Development",
+    "AI Prompt Engineering",
+    "AI Evaluation Planning",
+    "Prototyping",
+    "Stakeholder Feedback",
+    "Launch Planning"
+  ]
+};
+
 export const EXPERIENCE = [
+  {
+    company: "SmartRecap",
+    title: "SmartRecap – AI Meeting Memory Platform",
+    role: "Product Management Intern",
+    organisation: "SkillMe",
+    location: "SkillMe",
+    period: "2 Months",
+    projectType: "AI Product Management",
+    liveUrl: "https://smartrecap.ai.studio/",
+    summary: "Worked on SmartRecap, an AI-powered meeting memory platform designed to help small teams capture important meeting discussions, decisions, action items, responsible people, and deadlines by converting pasted transcripts into reviewable, editable, and approvable structured notes.",
+    points: [
+      "Conducted user research (15 survey respondents) and competitive analysis across Otter.ai, Fireflies.ai, and Zoom AI Companion.",
+      "Created a PRD with user stories, acceptance criteria, and 15 functional requirements, plus structured AI prompts and a 10-scenario evaluation plan.",
+      "Built a working 5-state prototype (input, generate, review, edit, approve & save), incorporated stakeholder feedback, and defined rollout, guardrails, and 8 proposed success metrics."
+    ],
+    productSkills: SMARTRECAP_DETAILS.productSkills
+  },
   {
     company: "AgentRoomAI",
     title: "AI Workflow Engineer",

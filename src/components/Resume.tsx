@@ -13,8 +13,7 @@ import {
   RotateCcw,
   Check,
   ExternalLink,
-  FileText,
-  Eye
+  FileText
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PERSONAL_INFO } from '../constants';
@@ -22,7 +21,6 @@ import { PERSONAL_INFO } from '../constants';
 export default function Resume() {
   const resumeRef = useRef<HTMLDivElement>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(100);
-  const [viewMode, setViewMode] = useState<'document' | 'pdf'>('document');
 
   const handlePrint = () => {
     window.print();
@@ -101,95 +99,46 @@ export default function Resume() {
             </div>
           </div>
 
-          {/* View Mode & Zoom Controls */}
+          {/* Zoom Controls */}
           <div className="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
-            
-            {/* Toggle View Mode */}
-            <div className="flex items-center gap-1.5 bg-neutral-100 p-1 border border-neutral-200">
-              <button
-                onClick={() => setViewMode('document')}
-                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-sans font-bold cursor-pointer transition-colors ${
-                  viewMode === 'document' 
-                    ? 'bg-white text-neutral-900 shadow-2xs' 
-                    : 'text-neutral-600 hover:text-neutral-900'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5 text-[#B87333]" />
-                <span>Document View</span>
-              </button>
-
-              <button
-                onClick={() => setViewMode('pdf')}
-                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-sans font-bold cursor-pointer transition-colors ${
-                  viewMode === 'pdf' 
-                    ? 'bg-white text-neutral-900 shadow-2xs' 
-                    : 'text-neutral-600 hover:text-neutral-900'
-                }`}
-              >
-                <Eye className="w-3.5 h-3.5 text-[#B87333]" />
-                <span>Original PDF Viewer</span>
-              </button>
+            <div className="flex items-center gap-1.5 text-xs font-sans font-bold text-neutral-900">
+              <FileText className="w-3.5 h-3.5 text-[#B87333]" />
+              <span>Document View</span>
             </div>
 
-            {/* Zoom Controls (only shown for document view) */}
-            {viewMode === 'document' && (
-              <div className="flex items-center gap-2 text-xs font-sans text-neutral-600">
-                <span className="hidden sm:inline text-neutral-400">Zoom:</span>
-                <button 
-                  onClick={handleZoomOut}
-                  className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center bg-white border border-neutral-200 hover:bg-neutral-50 cursor-pointer"
-                  title="Zoom Out"
-                >
-                  <ZoomOut className="w-3.5 h-3.5" />
-                </button>
-                <span className="min-w-[40px] text-center font-mono font-semibold text-neutral-800">
-                  {zoomLevel}%
-                </span>
-                <button 
-                  onClick={handleZoomIn}
-                  className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center bg-white border border-neutral-200 hover:bg-neutral-50 cursor-pointer"
-                  title="Zoom In"
-                >
-                  <ZoomIn className="w-3.5 h-3.5" />
-                </button>
-                <button 
-                  onClick={handleResetZoom}
-                  className="px-2.5 py-1.5 sm:py-1 bg-white border border-neutral-200 hover:bg-neutral-50 text-[11px] font-semibold cursor-pointer flex items-center gap-1"
-                  title="Reset Zoom"
-                >
-                  <RotateCcw className="w-3 h-3" /> Reset
-                </button>
-              </div>
-            )}
+            <div className="flex items-center gap-2 text-xs font-sans text-neutral-600">
+              <span className="hidden sm:inline text-neutral-400">Zoom:</span>
+              <button 
+                onClick={handleZoomOut}
+                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center bg-white border border-neutral-200 hover:bg-neutral-50 cursor-pointer"
+                title="Zoom Out"
+              >
+                <ZoomOut className="w-3.5 h-3.5" />
+              </button>
+              <span className="min-w-[40px] text-center font-mono font-semibold text-neutral-800">
+                {zoomLevel}%
+              </span>
+              <button 
+                onClick={handleZoomIn}
+                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center bg-white border border-neutral-200 hover:bg-neutral-50 cursor-pointer"
+                title="Zoom In"
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+              </button>
+              <button 
+                onClick={handleResetZoom}
+                className="px-2.5 py-1.5 sm:py-1 bg-white border border-neutral-200 hover:bg-neutral-50 text-[11px] font-semibold cursor-pointer flex items-center gap-1"
+                title="Reset Zoom"
+              >
+                <RotateCcw className="w-3 h-3" /> Reset
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* VIEWPORT AREA: EMBEDDED PDF MODE */}
-      {viewMode === 'pdf' && (
-        <div className="max-w-4xl mx-auto mb-12">
-          <div className="bg-white border border-neutral-300 shadow-md p-2">
-            <iframe 
-              src="/Essessvi_Vadlamudi_Resume.pdf#toolbar=1&navpanes=0" 
-              title="Essessvi Vadlamudi Resume PDF"
-              className="w-full h-[850px] border-none"
-            />
-          </div>
-          <div className="text-center mt-4">
-            <a 
-              href="/Essessvi_Vadlamudi_Resume.pdf" 
-              download="Essessvi_Vadlamudi_Resume.pdf"
-              className="text-xs font-sans font-bold text-[#B87333] hover:underline inline-flex items-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5" /> Direct link to download Essessvi_Vadlamudi_Resume.pdf (13 KB)
-            </a>
-          </div>
-        </div>
-      )}
-
       {/* VIEWPORT AREA: DOCUMENT REPLICA MODE */}
-      {viewMode === 'document' && (
-        <div className="max-w-4xl mx-auto overflow-x-auto pb-12 print:p-0 print:m-0 print:max-w-none print:overflow-visible">
+      <div className="max-w-4xl mx-auto overflow-x-auto pb-12 print:p-0 print:m-0 print:max-w-none print:overflow-visible">
           
           <div 
             className="flex justify-center transition-transform origin-top min-w-full"
@@ -465,8 +414,7 @@ export default function Resume() {
             </div>
           </div>
 
-        </div>
-      )}
+      </div>
 
     </div>
   );

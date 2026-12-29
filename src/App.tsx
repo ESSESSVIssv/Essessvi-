@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-route
 import Navigation from './components/Navigation';
 import HomePage from './components/HomePage';
 import WorkPage from './components/WorkPage';
+import SmartRecapCaseStudy from './components/SmartRecapCaseStudy';
 import AgentRoomAICaseStudy from './components/AgentRoomAICaseStudy';
 import SpareXChangeCaseStudy from './components/SpareXChangeCaseStudy';
 import JobLenceCaseStudy from './components/JobLenceCaseStudy';
@@ -44,6 +45,7 @@ export default function App() {
 
             {/* Work & Dedicated Case Studies */}
             <Route path="/work" element={<WorkPage />} />
+            <Route path="/work/smartrecap" element={<SmartRecapCaseStudy />} />
             <Route path="/work/agentroomai" element={<AgentRoomAICaseStudy />} />
             <Route path="/work/sparexchange" element={<SpareXChangeCaseStudy />} />
             <Route path="/work/joblence" element={<JobLenceCaseStudy />} />

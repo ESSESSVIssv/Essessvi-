@@ -36,63 +36,19 @@ export default function WorkPage() {
       icon: Bot
     },
     {
-      id: "sparexchange",
+      id: "smartrecap",
       number: "02",
-      title: "SpareXChange",
-      subtitle: "Eliminating Compatibility Uncertainty in Automobile Spare Parts",
-      type: "Self-Initiated Product Prototype",
-      typeColor: "bg-neutral-900 text-white",
-      role: "Product Lead (Jan '25 — Mar '25)",
-      problem: "Finding specific vehicle spare parts requires blind offline searches with zero compatibility guarantees or return recourse.",
-      solution: "Designed a dual-sided marketplace prototype with make/model/year compatibility filtering, standardized 3-angle photo grading, and OTP escrow handover.",
-      tools: ["User Journey Mapping", "Dual-Sided Marketplace", "OTP Escrow Flow", "MVP Scoping"],
-      link: "/work/sparexchange",
-      liveUrl: "https://sparexchange-tau.vercel.app",
-      icon: Layers
-    },
-    {
-      id: "farmer-token",
-      number: "03",
-      title: "Mango Farmer Token System",
-      subtitle: "On-Ground User Research into Agricultural Queue Bottlenecks",
-      type: "Field User Research & Concept",
-      typeColor: "bg-emerald-800 text-white",
-      role: "Field Researcher & Concept Designer (Mar '26 — May '26)",
-      problem: "Farmers wait 6–8 hours in 40°C heat with idling tractors outside processing centers due to uncoordinated morning arrivals and manual paper calling.",
-      solution: "Conducted 12 field interviews and designed an SMS-backed staggered digital token queue system built specifically for low-literacy users.",
-      tools: ["Contextual Observation", "Direct User Interviews", "Queue Journey Mapping", "Low-Tech UX"],
-      link: "/research/farmer-token",
-      liveUrl: "https://farmer-token.vercel.app",
-      icon: Users
-    },
-    {
-      id: "joblence",
-      number: "04",
-      title: "JobLence",
-      subtitle: "Eliminating Candidate Search Fatigue & Hidden Qualification Gates",
-      type: "Self-Initiated Prototype Case Study",
-      typeColor: "bg-neutral-800 text-white",
-      role: "Product Discovery & Concept (May '26 — Jun '26)",
-      problem: "Early-career applicants spend hours reading lengthy job descriptions only to find buried '3+ years experience required' clauses.",
-      solution: "Scoped a candidate-first job discovery engine that extracts hard gate requirements upfront and provides transparent fit/gap match badges.",
-      tools: ["Discovery Friction Analysis", "Search Relevance", "Candidate Journey Mapping", "MVP Scoping"],
-      link: "/work/joblence",
-      liveUrl: "https://joblens-ten.vercel.app/",
-      icon: Search
-    },
-    {
-      id: "cashkaro",
-      number: "05",
-      title: "CashKaro Product Teardown",
-      subtitle: "Analyzing New-User Activation & Cashback Transparency",
-      type: "Independent Product Teardown",
-      typeColor: "bg-amber-800 text-white",
-      role: "Independent PM Analysis (Feb '26 — Mar '26)",
-      problem: "First-time users drop off before affiliate redirection due to cognitive math on percentage rewards and tracking uncertainty.",
-      solution: "Formulated 4 high-impact UX interventions including an interactive rupee savings slider and pre-redirect tracking guarantee modal.",
-      tools: ["Funnel Analysis", "Activation UX", "Impact vs Effort Matrix", "Affiliate Commerce"],
-      link: "/teardowns/cashkaro",
-      icon: TrendingUp
+      title: "SkillMe — SmartRecap",
+      subtitle: "AI Meeting Memory Platform · Turning Transcripts into Grounded, Reviewable Action Items",
+      type: "Product Management Experience",
+      typeColor: "bg-[#B87333] text-white",
+      role: "Product Management Intern · SkillMe (2 Months)",
+      problem: "Small teams face forgotten meeting discussions, unclear task ownership, missed deadlines, and poor follow-up.",
+      solution: "Led end-to-end AI PM work—15-respondent survey, 3-competitor analysis, PRD (15 FRs), structured prompts, 10-scenario eval plan, 5-state prototype, and launch plan.",
+      tools: ["AI Product Management", "User Research", "PRD Development", "Prompt Engineering", "AI Evaluation"],
+      link: "/work/smartrecap",
+      liveUrl: "https://smartrecap.ai.studio/",
+      icon: FileText
     }
   ];
 
@@ -114,11 +70,9 @@ export default function WorkPage() {
 
           {/* Authentic Positioning Bar */}
           <div className="mt-6 p-4 bg-white border border-neutral-200 text-xs text-neutral-600 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="font-bold text-neutral-900 uppercase tracking-wider">Project Types:</span>
-            <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#B87333]" /> 1 Production Internship</span>
-            <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-neutral-900" /> 2 Self-Initiated Prototypes</span>
-            <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-700" /> 1 Field Research Study</span>
-            <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-700" /> 1 Product Teardown</span>
+            <span className="font-bold text-neutral-900 uppercase tracking-wider">Featured Work:</span>
+            <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#B87333]" /> 01 AgentRoomAI (AI Workflow Internship)</span>
+            <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-neutral-900" /> 02 SkillMe — SmartRecap (PM Internship, 2 Months)</span>
           </div>
         </div>
 

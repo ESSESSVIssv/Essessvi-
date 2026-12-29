@@ -558,10 +558,10 @@ export default function AgentRoomAICaseStudy() {
           </Link>
 
           <Link
-            to="/work/sparexchange"
+            to="/work/smartrecap"
             className="text-xs font-sans font-bold uppercase tracking-wider text-[#B87333] hover:underline inline-flex items-center gap-1.5"
           >
-            Next: SpareXChange Case Study <ArrowRight className="w-3.5 h-3.5" />
+            Next: SkillMe — SmartRecap Case Study <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
